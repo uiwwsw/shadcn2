@@ -8,7 +8,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { within, userEvent } from "@storybook/testing-library";
-import { expect } from "@storybook/test";
 import { ko } from "date-fns/locale";
 
 // NOTE: adjust this import path to where your component lives.
@@ -154,6 +153,8 @@ export const WithDefaultValueClearable: Story = {
     const canvas = within(canvasElement);
     // open popover
     await userEvent.click(canvas.getByRole("button", { name: /choose date/i }));
-    expect(canvas.getByRole("dialog")).toBeTruthy();
+    if (!canvas.queryByRole("dialog")) {
+      throw new Error("Expected date picker popover to be open");
+    }
   },
 };
