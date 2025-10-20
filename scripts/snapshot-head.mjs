@@ -25,6 +25,15 @@ async function ensureDir(p) {
   await fsp.mkdir(p, { recursive: true });
 }
 
+async function pathExists(p) {
+  try {
+    await fsp.access(p, fs.constants.F_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function copyDir(src, dst) {
   await ensureDir(dst);
   const ents = await fsp.readdir(src, { withFileTypes: true });
@@ -138,6 +147,25 @@ function parsePackageManager(spec) {
   return { name, version: version || null };
 }
 
+async function runPrebuildStorybook(pmName) {
+  switch (pmName) {
+    case "bun":
+      await run("bun", ["run", "prebuild-storybook"]);
+      break;
+    case "npm":
+      await run("npm", ["run", "prebuild-storybook"]);
+      break;
+    case "pnpm":
+      await run("pnpm", ["run", "prebuild-storybook"]);
+      break;
+    case "yarn":
+      await run("yarn", ["run", "prebuild-storybook"]);
+      break;
+    default:
+      throw new Error(`Unsupported package manager for prebuild: ${pmName}`);
+  }
+}
+
 async function main() {
   const pkg = await readJson(path.join(repoRoot, "package.json"));
   const version = pkg.version;
@@ -149,14 +177,40 @@ async function main() {
 
   const srcHead = path.join(storiesRoot, "head");
   const dstVer = path.join(storiesRoot, folderName);
+  const sharedAssets = path.join(storiesRoot, "assets");
+  const storybookDist = path.join(repoRoot, ".storybook", "dist");
 
   // 1) stories/head 복제 → stories/v{version}
   if (!fs.existsSync(srcHead)) {
     throw new Error(`Not found: ${path.relative(repoRoot, srcHead)}`);
   }
+
+  const { name: pmName } = parsePackageManager(pkg.packageManager);
+
+  // 1-a) Storybook Tailwind CSS 최신화
+  log("building Storybook Tailwind CSS (prebuild-storybook)");
+  await runPrebuildStorybook(pmName);
+  if (!(await pathExists(storybookDist))) {
+    throw new Error("Storybook dist not found after prebuild. Did the build succeed?");
+  }
+
   await rimraf(dstVer);
   await copyDir(srcHead, dstVer);
   log(`copied: stories/head -> stories/${folderName}`);
+
+  // 1-b) stories/assets 복제
+  if (await pathExists(sharedAssets)) {
+    const dstAssets = path.join(dstVer, "assets");
+    await copyDir(sharedAssets, dstAssets);
+    log(`copied: stories/assets -> stories/${folderName}/assets`);
+  } else {
+    log("info: stories/assets missing, skipping shared assets copy");
+  }
+
+  // 1-c) Storybook dist 복제 (예: tailwind.css)
+  const dstStorybook = path.join(dstVer, "__storybook");
+  await copyDir(storybookDist, dstStorybook);
+  log(`copied: .storybook/dist -> stories/${folderName}/__storybook`);
 
   // 2) stories/v{version} 내부 import & title & CSS @import 치환
   await rewriteImportsRecursively(dstVer, aliasModule, folderName);
@@ -165,8 +219,6 @@ async function main() {
   //    alias 문법: <alias>@npm:<real>@<version>
   const realPkg = pkgName;
   const aliasSpec = `${aliasPkg}@npm:${realPkg}@${version}`;
-
-  const { name: pmName } = parsePackageManager(pkg.packageManager);
 
   switch (pmName) {
     case "bun": {

@@ -80,6 +80,7 @@ export default function Page() {
      ```bash
      bun run sb:dev
      ```
+   - 스토리가 참조하는 정적 자산은 `stories/assets/`에 추가하고 상대 경로로 import 합니다. 스냅샷 시 자동으로 버전 폴더에 포함됩니다.
 
 3. **새 버전 퍼블리시 (vX.Y 태그 생성)**
 
@@ -100,7 +101,12 @@ export default function Page() {
 4. **snapshot**
 
    - 패키지 생성이 완료되면,
-   - `bun run snapshot`을 통해 스냅샷을 보존합니다. (head 폴더를 복제하고 레지스트리의 패키지를 연결하는 작업)
+   - Storybook Tailwind CSS를 최신화한 뒤 스냅샷을 생성합니다.
+     ```bash
+     bun run prebuild-storybook
+     bun run snapshot
+     ```
+   - `bun run snapshot`은 head 폴더를 버전 폴더로 복제하고 레지스트리 패키지를 alias로 연결합니다.
 
 5. **정상 동작 확인 및 main 머지**
 
