@@ -6,7 +6,7 @@
  */
 
 import type { Meta, StoryObj } from "@storybook/react";
-import { userEvent, within, expect } from "storybook/test";
+import { userEvent, within, expect } from "@storybook/test";
 import { useArgs } from "storybook/preview-api";
 // 라이브러리 경로에 맞게 조정하세요
 import { Paginator, type PaginatorProps } from "shadcn2";
