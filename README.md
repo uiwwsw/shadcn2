@@ -94,6 +94,8 @@ export default function Page() {
 
    - 태그명은 `v*.*.*` 형태를 사용합니다. (예: `v0.2.3`, `v1.0.0` 등)
    - 주의: 태그명과 버전명이 같아야만 실제 패키지가 생성됩니다.
+   - 태그가 push되면 GitHub Actions **Release** 워크플로우가 `bun install` → `bun run build` → `npm publish` 순으로 실행합니다.
+     저장소 시크릿 `NPM_TOKEN`은 `NODE_AUTH_TOKEN`으로 전달되어 `publishConfig.registry`(기본 npm) 인증을 처리합니다.
 
 4. **snapshot**
 
