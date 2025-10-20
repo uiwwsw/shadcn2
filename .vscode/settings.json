@@ -1,0 +1,52 @@
+{
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass",
+    ".*[cC]lass.*",
+    "cn"
+  ],
+  "tailwindCSS.experimental.classRegex": [
+    // cva(...) 전체에서 문자열 추출 (괜찮지만, 문자열 안의 ) 때문에 일찍 끊길 수 있음)
+    // → base 쪽 제안용으로 유지
+    ["cva\\((?:[\\s\\S]*?)\\)", "[\"'`]([^\"'`]*?)[\"'`]"],
+
+    // 🔥 핵심 보강: variants/defaultVariants/compoundVariants 블록 자체를 캡처해서 그 안의 문자열을 추출
+    //    (첫 번째 정규식에 "캡처 그룹" 꼭 필요!)
+    ["\\bvariants\\s*:\\s*(\\{[\\s\\S]*?\\})", "[\"'`]([^\"'`]*?)[\"'`]"],
+    [
+      "\\bdefaultVariants\\s*:\\s*(\\{[\\s\\S]*?\\})",
+      "[\"'`]([^\"'`]*?)[\"'`]"
+    ],
+    [
+      "\\bcompoundVariants\\s*:\\s*(\\[[\\s\\S]*?\\])",
+      "[\"'`]([^\"'`]*?)[\"'`]"
+    ],
+
+    // 선택: slots/compoundSlots를 쓰는 경우(없으면 지워도 됨)
+    ["\\bslots\\s*:\\s*(\\{[\\s\\S]*?\\})", "[\"'`]([^\"'`]*?)[\"'`]"],
+    ["\\bcompoundSlots\\s*:\\s*(\\[[\\s\\S]*?\\])", "[\"'`]([^\"'`]*?)[\"'`]"],
+
+    // cn/clsx 형태 지원 (문자열 합치기)
+    ["(?:cn|clsx)\\(([^)]*)\\)", "[\"'`]([^\"'`]*?)[\"'`]"],
+    // ["['\"]class-?([A-Za-z0-9_-]*)['\"]"  // 필요시 커스텀 추가
+    // 배열 join(" ") 패턴
+    [
+      "\\[([^\\]]*)\\]\\.join\\((?:'|\"|`)\\s?\\s*(?:'|\"|`)\\)",
+      "[\"'`]([^\"'`]*?)[\"'`]"
+    ]
+  ],
+
+  // TS/JS에서도 Tailwind 제안
+  "tailwindCSS.includeLanguages": {
+    "typescript": "typescriptreact",
+    "typescriptreact": "typescriptreact",
+    "javascript": "javascriptreact"
+  },
+
+  // 문자열 내부에서도 제안 허용
+  "editor.quickSuggestions": { "strings": true },
+
+  // (선택) v4 CSS 토큰 탐색 편의
+  "css.variables.lookupFiles": ["**/*.css", "**/*.tsx", "**/*.ts"]
+}
