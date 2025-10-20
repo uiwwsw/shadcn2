@@ -4,6 +4,25 @@ import "./storybook.css";
 import { DocsContainer } from "@storybook/blocks";
 import uiwwswTheme, { uiwwswThemeDark } from "./uiwwswTheme";
 
+const ThemedDocsContainer = (props) => {
+  const theme =
+    props.context?.globals?.theme === "dark" ? uiwwswThemeDark : uiwwswTheme;
+  return React.createElement(
+    DocsContainer,
+    { ...props, theme },
+    props.children
+  );
+};
+const backgroundValues = [
+  { name: "Surface", value: "var(--sb-surface)" },
+  { name: "Canvas", value: "var(--sb-canvas)" },
+  { name: "Edge", value: "var(--sb-edge)" },
+];
+const preview = {
+  parameters: {
+    options: {
+      storySort: (a, b) => {
+
 const pinnedRoots = ["Changelog", "components", "hooks", "variables"];
 
 function safeTitle(entry) {
@@ -23,35 +42,8 @@ function rootOf(title) {
   return (title || "").split("/")[0].trim();
 }
 
-const backgroundValues = [
-  { name: "Surface", value: "var(--sb-surface)" },
-  { name: "Canvas", value: "var(--sb-canvas)" },
-  { name: "Edge", value: "var(--sb-edge)" },
-];
 
-function applyThemeGlobals(mode) {
-  if (typeof document === "undefined") return;
-  const theme = mode === "dark" ? "dark" : "light";
-  document.documentElement.dataset.sbTheme = theme;
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.body.dataset.sbTheme = theme;
-  document.body.classList.toggle("dark", theme === "dark");
-}
 
-const ThemedDocsContainer = (props) => {
-  const theme =
-    props.context?.globals?.theme === "dark" ? uiwwswThemeDark : uiwwswTheme;
-  return React.createElement(
-    DocsContainer,
-    { ...props, theme },
-    props.children
-  );
-};
-
-const preview = {
-  parameters: {
-    options: {
-      storySort: (a, b) => {
         const ta = safeTitle(a);
         const tb = safeTitle(b);
         const ra = rootOf(ta);
@@ -126,6 +118,16 @@ const preview = {
   },
   decorators: [
     (Story, context) => {
+
+function applyThemeGlobals(mode) {
+  if (typeof document === "undefined") return;
+  const theme = mode === "dark" ? "dark" : "light";
+  document.documentElement.dataset.sbTheme = theme;
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.body.dataset.sbTheme = theme;
+  document.body.classList.toggle("dark", theme === "dark");
+}
+
       const mode = context.globals?.theme ?? "light";
       applyThemeGlobals(mode);
       return Story();
