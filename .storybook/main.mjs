@@ -8,6 +8,11 @@ const stories = isProd
   ? ["../stories/Changelog.mdx", `../stories/v*/**/*.${EXT}`] // v로 시작하는 폴더만
   : ["../stories/Changelog.mdx", `../stories/**/*.${EXT}`]; // 전체
 
+if (isProd) {
+  // Vercel 빌드 로그에서 stories 경로를 바로 확인할 수 있도록 출력합니다.
+  console.log("[storybook] Production stories glob:", stories);
+}
+
 export default {
   stories,
   framework: { name: "@storybook/react-vite", options: {} },

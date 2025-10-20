@@ -126,6 +126,24 @@ export default function Page() {
 
 ---
 
+## Vercel Storybook 배포
+
+Vercel에서 Storybook을 정적 사이트로 배포할 때는 다음 환경 변수를 설정합니다.
+
+- `SB_MODE=prod`: 프로덕션 빌드 시 `stories/v*/**` 패턴만 포함하여 배포 용량을 줄입니다.
+- `NODE_ENV=production`: Vite 최적화 및 의존성 트리 쉐이킹을 강제합니다.
+- (선택) `STORYBOOK_DISABLE_TELEMETRY=1`: CI 빌드에서 Storybook 텔레메트리를 비활성화합니다.
+
+빌드 명령은 저장소에 정의된 `vercel-build-storybook` 스크립트를 사용합니다.
+
+```bash
+bun run vercel-build-storybook
+```
+
+빌드 결과물은 `storybook-static/` 디렉터리에 생성되며, Vercel `vercel.json`에서 해당 디렉터리를 정적 자산으로 선언합니다. `vercel dev` 또는 Vercel Production Deploy에서 동일한 설정이 사용됩니다.
+
+---
+
 ## 컴포넌트 스타일 베리에이션(Variants)
 
 모든 컴포넌트의 스타일 베리에이션은 다음 규칙을 따릅니다.
