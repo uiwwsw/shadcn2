@@ -1,0 +1,159 @@
+:root {
+  --sb-font-base: "Inter", "Pretendard", system-ui, sans-serif;
+  --sb-font-code: "JetBrains Mono", monospace;
+  --sb-color-accent: #6252ff;
+  --sb-color-accent-soft: color-mix(in srgb, var(--sb-color-accent) 30%, white);
+  --sb-surface: #f5f6ff;
+  --sb-canvas: #ffffff;
+  --sb-edge: #10162f;
+  --sb-foreground: #1d2340;
+  --sb-foreground-muted: #7a7f9b;
+  --sb-border: #d0d4ff;
+  color-scheme: light;
+}
+
+:root[data-sb-theme="dark"] {
+  --sb-color-accent: #7c6bff;
+  --sb-color-accent-soft: color-mix(in srgb, var(--sb-color-accent) 25%, #060912);
+  --sb-surface: #0f1324;
+  --sb-canvas: #15192c;
+  --sb-edge: #060912;
+  --sb-foreground: #e8ebff;
+  --sb-foreground-muted: #8b92b8;
+  --sb-border: #202642;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--sb-font-base);
+  background-color: var(--sb-surface);
+  color: var(--sb-foreground);
+  transition: background-color 150ms ease, color 150ms ease;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-sb-theme="dark"] {
+  background-color: var(--sb-surface);
+  color: var(--sb-foreground);
+}
+
+#storybook-root,
+#storybook-docs,
+.docs-story,
+.sbdocs-wrapper,
+.sbdocs,
+.sbdocs-content,
+.sbdocs-preview,
+.sbdocs .sbdocs-mdx-content,
+.sbdocs .docblock-argstable {
+  background-color: var(--sb-canvas) !important;
+  color: var(--sb-foreground);
+}
+
+.sbdocs *,
+#storybook-docs * {
+  font-family: inherit;
+  color: inherit;
+}
+
+.sbdocs a {
+  color: var(--sb-color-accent);
+}
+
+.sbdocs a:hover {
+  color: color-mix(in srgb, var(--sb-color-accent) 80%, white);
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4,
+.sbdocs h5,
+.sbdocs h6 {
+  font-weight: 700;
+}
+
+.sbdocs code,
+.sbdocs pre,
+.sbdocs kbd {
+  font-family: var(--sb-font-code);
+}
+
+.sbdocs code,
+.sbdocs kbd {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.5rem;
+  background-color: var(--sb-color-accent-soft);
+}
+
+.sbdocs pre {
+  background-color: color-mix(in srgb, var(--sb-edge) 80%, transparent);
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--sb-border) 50%, transparent);
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.sbdocs table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid color-mix(in srgb, var(--sb-border) 70%, transparent);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.sbdocs table th,
+.sbdocs table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--sb-border) 60%, transparent);
+}
+
+.sbdocs table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sbdocs .docblock-argstable-head {
+  background: color-mix(in srgb, var(--sb-border) 30%, transparent);
+}
+
+.sbdocs .docblock-emptyblock {
+  border-color: color-mix(in srgb, var(--sb-border) 60%, transparent);
+  background-color: color-mix(in srgb, var(--sb-color-accent-soft) 30%, transparent);
+}
+
+.docs-story {
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--sb-border) 45%, transparent);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--sb-edge) 15%, transparent);
+}
+
+.docs-story > div,
+.sb-main-fullscreen #storybook-root > div {
+  background-color: var(--sb-canvas);
+}
+
+.sb-show-main {
+  background-color: var(--sb-surface);
+}
+
+.sb-show-main #storybook-root > div {
+  background: none;
+}
+
+#root[data-theme="dark"],
+#storybook-root .dark {
+  background-color: transparent;
+}
+
+.sbdocs .docblock-argstable td:first-child {
+  font-weight: 600;
+}
+
+.sbdocs .docblock-argstable code {
+  background-color: color-mix(in srgb, var(--sb-edge) 55%, transparent);
+}
+
+.sbdocs .docblock-title {
+  border-color: color-mix(in srgb, var(--sb-border) 60%, transparent);
+}
