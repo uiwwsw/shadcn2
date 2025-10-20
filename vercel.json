@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "buildCommand": "bun run vercel-build-storybook",
+  "outputDirectory": "storybook-static",
+  "builds": [
+    {
+      "src": "storybook-static/**",
+      "use": "@vercel/static"
+    }
+  ]
+}
