@@ -1,5 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+
+/*
+ * 모든 디자인 토큰은 이 파일에서만 관리됩니다.
+ * - `:root` 블록: 라이트 모드 기본값.
+ * - `.dark` 블록: 다크 모드 오버라이드.
+ * - `@theme inline`: Tailwind 유틸리티와 연결되는 매핑.
+ * 팀 전용 팔레트를 적용하려면 아래 CSS 변수 값을 변경하거나 새 변수를 추가하고
+ * `@theme inline`에서 `--color-*` / `--radius-*` 등으로 연결해 주세요.
+ */
 @custom-variant dark (&:is(.dark *));
 :root {
   --placeholder: oklch(0.72 0.02 255);
@@ -78,6 +87,12 @@
   --home-primary: oklch(0.67 0.21 258);
   --home-primary-foreground: oklch(0.18 0.028 255);
 }
+
+/*
+ * Tailwind CSS v4는 CSS 변수 기반 토큰을 직접 읽어오지 않으므로,
+ * `@theme inline` 블록에서 사용 가능한 디자인 토큰 이름을 명시적으로 선언합니다.
+ * 새로운 토큰을 만들었다면 여기서 `--color-*` 또는 원하는 키를 추가하세요.
+ */
 @theme inline {
   --color-placeholder: var(--placeholder);
   --color-background: var(--background);
