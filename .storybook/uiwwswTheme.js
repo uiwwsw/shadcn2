@@ -1,4 +1,4 @@
-import { create } from "storybook/theming/create";
+import { create } from "@storybook/theming/create";
 
 const shared = {
   brandTitle: "shadcn2 by uiwwsw",
