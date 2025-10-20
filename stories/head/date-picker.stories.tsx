@@ -12,7 +12,7 @@ import { expect } from "storybook/test";
 import { ko } from "date-fns/locale";
 
 // NOTE: adjust this import path to where your component lives.
-import { DatePicker } from "@hk/weave-ui";
+import { DatePicker } from "shadcn2";
 
 const meta = {
   title: "components/DatePicker",

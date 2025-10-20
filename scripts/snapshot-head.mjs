@@ -11,6 +11,7 @@ const repoRoot = path.resolve(__dirname, "..");
 const storiesRoot = path.join(repoRoot, "stories");
 
 const log = (m) => process.stderr.write(`[snapshot] ${m}\n`);
+const pkgName = "shadcn2";
 
 async function readJson(p) {
   return JSON.parse(await fsp.readFile(p, "utf8"));
@@ -47,20 +48,23 @@ function toAliasName(version) {
   return `v${ma}_${mi}_${pa}`;
 }
 
-/** JS/TS/MDX: import '@hk/weave-ui[/sub]' → '@hk/weave-ui_vM_m_p[/sub]' */
-function replaceWeaveImports(code, aliasModule) {
+/** JS/TS/MDX: import 'shadcn2[/sub]' → 'shadcn2_vM_m_p[/sub]' */
+function replacePackageImports(code, aliasModule) {
   // 캡처: 앞따옴표, 서브패스(예: /globals.css) 포함
-  const re = /(['"])@hk\/weave-ui(\/[^"'`]*)?\1/g;
+  const escaped = pkgName.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
+  const pattern = `(['"])${escaped}(\/[^"'\\`]*?)?\\1`;
+  const re = new RegExp(pattern, "g");
   return code.replace(re, (m, q, sub = "") => {
-    return `${q}@hk/weave-ui_${aliasModule}${sub}${q}`;
+    return `${q}${pkgName}_${aliasModule}${sub}${q}`;
   });
 }
 
-/** CSS/SCSS: @import "@hk/weave-ui[/sub]"; 또는 @import url("@hk/weave-ui[/sub]"); */
-function replaceWeaveCssAtImport(code, aliasModule) {
-  const re = /@import\s+(?:url\()?(['"])@hk\/weave-ui(\/[^'")\s]*)?\1\)?\s*;/g;
+/** CSS/SCSS: @import "shadcn2[/sub]"; 또는 @import url("shadcn2[/sub]"); */
+function replacePackageCssAtImport(code, aliasModule) {
+  const escaped = pkgName.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
+  const re = new RegExp(`@import\\s+(?:url\\()?(['"])${escaped}(\/[^'\")\\s]*)?\\1\\)?\\s*;`, "g");
   return code.replace(re, (m, q, sub = "") => {
-    return `@import ${q}@hk/weave-ui_${aliasModule}${sub}${q};`;
+    return `@import ${q}${pkgName}_${aliasModule}${sub}${q};`;
   });
 }
 
@@ -94,10 +98,10 @@ async function rewriteImportsRecursively(folder, aliasModule, folderName) {
 
       if (/\.(css|scss)$/i.test(e.name)) {
         // CSS/SCSS: @import 치환만 수행
-        next = replaceWeaveCssAtImport(next, aliasModule);
+        next = replacePackageCssAtImport(next, aliasModule);
       } else {
         // JS/TS/MDX: import 치환 + title 보정
-        next = replaceWeaveImports(next, aliasModule);
+        next = replacePackageImports(next, aliasModule);
         next = prefixStoryTitle(next, folderName);
       }
 
@@ -131,7 +135,7 @@ async function main() {
 
   const folderName = `v${version}`; // e.g. v0.2.0
   const aliasModule = toAliasName(version); // e.g. v0_2_0
-  const aliasPkg = `@hk/weave-ui_${aliasModule}`; // e.g. @hk/weave-ui_v0_2_0
+  const aliasPkg = `${pkgName}_${aliasModule}`; // e.g. shadcn2_v0_2_0
 
   const srcHead = path.join(storiesRoot, "head");
   const dstVer = path.join(storiesRoot, folderName);
@@ -149,7 +153,7 @@ async function main() {
 
   // 3) npm 캐시 클리어 & alias 패키지 설치
   //    alias 문법: <alias>@npm:<real>@<version>
-  const realPkg = "@hk/weave-ui";
+  const realPkg = pkgName;
   const aliasSpec = `${aliasPkg}@npm:${realPkg}@${version}`;
 
   await run("npm", ["cache", "clean", "--force"]);

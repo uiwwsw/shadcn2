@@ -1,5 +1,5 @@
 {
-  "name": "@hk/weave-ui",
+  "name": "shadcn2",
   "version": "0.2.2",
   "type": "module",
   "main": "dist/index.js",
@@ -33,19 +33,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "http://aws-gitlab.hankookilbo.com/frontend/hk/weave-ui.git"
+    "url": "https://github.com/uiwwsw/shadcn2.git"
   },
-  "author": "Hankookilbo",
-  "license": "ISC",
-  "description": "",
+  "author": "uiwwsw",
+  "license": "MIT",
+  "description": "Modern uiwwsw take on the shadcn component collection.",
   "devDependencies": {
-    "@hk/weave-ui_v0_1_0": "npm:@hk/weave-ui@^0.1.0",
-    "@hk/weave-ui_v0_1_1": "npm:@hk/weave-ui@^0.1.1",
-    "@hk/weave-ui_v0_1_2": "npm:@hk/weave-ui@^0.1.2",
-    "@hk/weave-ui_v0_1_3": "npm:@hk/weave-ui@^0.1.3",
-    "@hk/weave-ui_v0_2_0": "npm:@hk/weave-ui@^0.2.0",
-    "@hk/weave-ui_v0_2_1": "npm:@hk/weave-ui@^0.2.1",
-    "@hk/weave-ui_v0_2_2": "npm:@hk/weave-ui@^0.2.2",
     "@storybook/addon-docs": "9.1.8",
     "@storybook/addon-links": "9.1.8",
     "@storybook/addon-styling-webpack": "^2.0.0",
@@ -63,7 +56,7 @@
     "vite-tsconfig-paths": "^5.1.4"
   },
   "publishConfig": {
-    "registry": "https://aws-gitlab.hankookilbo.com/api/v4/projects/40/packages/npm/"
+    "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",

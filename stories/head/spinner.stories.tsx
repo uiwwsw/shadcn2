@@ -5,8 +5,8 @@
  */
 
 import type { Meta, StoryObj } from "@storybook/react";
-import { Spinner } from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+import { Spinner } from "shadcn2";
+import "shadcn2/globals.css";
 
 const meta: Meta<typeof Spinner> = {
   title: "components/Spinner",

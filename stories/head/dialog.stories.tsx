@@ -11,8 +11,8 @@ import {
   DialogFooter,
   DialogClose,
   Button,
-} from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+} from "shadcn2";
+import "shadcn2/globals.css";
 
 const meta = {
   title: "components/Dialog",
@@ -72,7 +72,7 @@ export const WithHeaderFooter: Story = {
               <span>닉네임</span>
               <input
                 className="border rounded px-2 py-1"
-                defaultValue="weaver"
+                defaultValue="uiwwsw"
               />
             </label>
             <label className="grid gap-1 text-sm">
