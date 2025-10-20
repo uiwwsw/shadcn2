@@ -1,7 +1,7 @@
-# @hk/weave-ui
+# shadcn2
 
-**Shadcn 원본 컴포넌트**와 이를 조합한 **컴바인(Composites) 컴포넌트**를 제공하는 UI 패키지입니다.
-스타일은 **Tailwind CSS v4 – CSS only** 방식으로 제공합니다.
+**shadcn2**는 shadcn 컴포넌트 모음을 uiwwsw 감성으로 재정비한 UI 패키지입니다.
+스타일은 **Tailwind CSS v4 – CSS only** 방식으로 제공하며, 보다 세련된 다크/라이트 팔레트를 기본 제공합니다.
 
 ---
 
@@ -20,7 +20,7 @@ npm i react react-dom tailwindcss
 ## Install
 
 ```bash
-npm i @hk/weave-ui
+npm i shadcn2
 ```
 
 ---
@@ -30,12 +30,12 @@ npm i @hk/weave-ui
 전역에서 다음 한 줄만 import 합니다.
 
 ```ts
-import "@hk/weave-ui/globals.css";
+import "shadcn2/globals.css";
 ```
 
 ```css
 /* e.g. src/styles/globals.css */
-@import "@hk/weave-ui/globals.css";
+@import "shadcn2/globals.css";
 ```
 
 > 팀 스타일 토큰(색상, radius, spacing 등)은 이 CSS에서 일괄 제어됩니다.
@@ -46,7 +46,7 @@ import "@hk/weave-ui/globals.css";
 
 ```tsx
 // Page.tsx
-import { Button, HelloWorld } from "@hk/weave-ui";
+import { Button, HelloWorld } from "shadcn2";
 
 export default function Page() {
   return (
@@ -156,7 +156,7 @@ export default function Page() {
 // Deprecated 예시 (개발 모드 경고)
 if (process.env.NODE_ENV !== "production") {
   console.warn(
-    "[@hk/weave-ui] <OldComponent> is deprecated and will be removed in v4 on 2025-05-01. Use <NewComponent> instead. See: https://…/migration"
+    "[shadcn2] <OldComponent> is deprecated and will be removed in v4 on 2025-05-01. Use <NewComponent> instead. See: https://…/migration"
   );
 }
 ```
@@ -169,7 +169,7 @@ Storybook, CHANGELOG, 마이그레이션 가이드는 템플릿을 사용하여 
 
 ### 스타일이 적용되지 않음
 
-- 전역 CSS에서 `@import "@hk/weave-ui/globals.css";` 가 포함되어 있는지 확인하세요.
+- 전역 CSS에서 `@import "shadcn2/globals.css";` 가 포함되어 있는지 확인하세요.
 - 프레임워크(Next.js 등)에서 **글로벌 CSS 임포트 순서**가 올바른지 확인하세요.
 
 ---
@@ -188,6 +188,6 @@ Storybook, CHANGELOG, 마이그레이션 가이드는 템플릿을 사용하여 
 
 ## 라이선스
 
-MIT (별도 공지 없을 경우)
+MIT — uiwwsw
 
 ---

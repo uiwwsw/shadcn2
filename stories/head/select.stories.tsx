@@ -1,8 +1,8 @@
 // stories/select.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Select, type SelectOption } from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+import { Select, type SelectOption } from "shadcn2";
+import "shadcn2/globals.css";
 
 /**
  * Select Stories

@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useArgs } from "storybook/preview-api";
-import { useDefaultProp } from "@hk/weave-ui";
+import { useDefaultProp } from "shadcn2";
 /**
  * 왜 useDefaultProp 인가?
  *

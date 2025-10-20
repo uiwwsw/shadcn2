@@ -7,8 +7,8 @@ import {
   Combobox,
   ComboboxMultipleProps,
   ComboboxSingleProps,
-} from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+} from "shadcn2";
+import "shadcn2/globals.css";
 
 const DEFAULT_OPTIONS = [
   { label: "Apple", value: "a" },

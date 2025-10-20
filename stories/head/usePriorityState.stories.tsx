@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useArgs } from "storybook/preview-api";
-import { usePriorityState } from "@hk/weave-ui";
+import { usePriorityState } from "shadcn2";
 
 type DemoProps = {
   value?: string;

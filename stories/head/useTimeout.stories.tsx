@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 // 패키지 경로는 프로젝트에 맞게 수정하세요.
-import { useTimeout } from "@hk/weave-ui";
+import { useTimeout } from "shadcn2";
 
 /** 콘솔/화면 둘 다 찍는 간단한 로그 훅 */
 function useLog() {

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import "@hk/weave-ui/globals.css";
+import "shadcn2/globals.css";
 import { clipboard } from "@/lib";
-import { Toaster, toast, Button } from "@hk/weave-ui";
+import { Toaster, toast, Button } from "shadcn2";
 
 export default { title: "variables/css" } satisfies Meta;
 

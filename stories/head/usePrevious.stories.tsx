@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 // 패키지 경로는 프로젝트에 맞춰 수정하세요.
-import { usePrevious } from "@hk/weave-ui";
+import { usePrevious } from "shadcn2";
 
 type DemoBoxProps<T> = {
   label: string;

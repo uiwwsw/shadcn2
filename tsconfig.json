@@ -15,7 +15,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@hk/weave-ui": ["./src/index.ts"]
+      "shadcn2": ["./src/index.ts"]
     }
   },
   "include": [

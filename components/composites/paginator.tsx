@@ -89,7 +89,7 @@ export interface PaginatorProps {
  * Paginator
  *
  * 컨트롤드 페이징 컴포넌트.
- * - 렌더링은 shadcn 스타일 Pagination 프리미티브(@hk/weave-ui)를 사용
+ * - 렌더링은 shadcn 스타일 Pagination 프리미티브(shadcn2)를 사용
  * - 페이지 이동은 onPageChange 콜백으로 부모가 제어
  * - 필요 시 getHref로 의미 있는 링크를 제공(SSR/SEO/오른쪽 클릭 등)
  *

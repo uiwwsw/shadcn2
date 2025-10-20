@@ -1,8 +1,8 @@
 // Button.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, BUTTON_SIZES, BUTTON_VARIANTS } from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+import { Button, BUTTON_SIZES, BUTTON_VARIANTS } from "shadcn2";
+import "shadcn2/globals.css";
 import { Plus, Mail } from "lucide-react";
 
 // 스토리 공통 레이아웃

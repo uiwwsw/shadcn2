@@ -3,11 +3,11 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 // 👉 프로젝트 구조에 맞춰 하나만 남기고 나머지는 지우세요.
-import { BUTTON_VARIANTS, Calendar } from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+import { BUTTON_VARIANTS, Calendar } from "shadcn2";
+import "shadcn2/globals.css";
 
 import { DateRange } from "react-day-picker";
-// import { Calendar } from "@hk/weave-ui"; // 배럴에서 export 한다면 이걸로
+// import { Calendar } from "shadcn2"; // 배럴에서 export 한다면 이걸로
 
 const meta: Meta<typeof Calendar> = {
   title: "components/Calendar",

@@ -7,8 +7,8 @@ import {
   INPUT_TYPES,
   INPUT_VARIANTS,
   type InputProps,
-} from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+} from "shadcn2";
+import "shadcn2/globals.css";
 
 const meta: Meta<InputProps> = {
   title: "components/Input",

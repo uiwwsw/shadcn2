@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import * as React from "react";
-import { Checkbox, Label } from "@hk/weave-ui";
-import "@hk/weave-ui/globals.css";
+import { Checkbox, Label } from "shadcn2";
+import "shadcn2/globals.css";
 import { CheckIcon } from "lucide-react";
 
 const meta: Meta<typeof Checkbox> = {

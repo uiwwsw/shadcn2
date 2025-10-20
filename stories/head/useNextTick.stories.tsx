@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 // 패키지 경로는 프로젝트에 맞게 수정하세요.
-import { useNextTick } from "@hk/weave-ui";
+import { useNextTick } from "shadcn2";
 
 /** 간단한 로그 유틸 */
 function useLog() {

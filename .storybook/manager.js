@@ -1,6 +1,6 @@
 import { addons } from "storybook/manager-api";
-import hkTheme from "./HankookilboTheme";
+import uiwwswTheme from "./uiwwswTheme";
 
 addons.setConfig({
-  theme: hkTheme,
+  theme: uiwwswTheme,
 });
