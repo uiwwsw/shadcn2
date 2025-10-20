@@ -128,6 +128,16 @@ function run(cmd, args, opts = {}) {
   });
 }
 
+function parsePackageManager(spec) {
+  if (!spec || typeof spec !== "string") {
+    return { name: "bun", version: null };
+  }
+
+  const [name, version] = spec.split("@", 2);
+  if (!name) return { name: "bun", version: null };
+  return { name, version: version || null };
+}
+
 async function main() {
   const pkg = await readJson(path.join(repoRoot, "package.json"));
   const version = pkg.version;
@@ -156,9 +166,33 @@ async function main() {
   const realPkg = pkgName;
   const aliasSpec = `${aliasPkg}@npm:${realPkg}@${version}`;
 
-  await run("npm", ["cache", "clean", "--force"]);
-  // devDependencies에 넣고 싶으면 --save-dev, prod로 넣고 싶으면 --save
-  await run("npm", ["i", "--save-dev", aliasSpec]);
+  const { name: pmName } = parsePackageManager(pkg.packageManager);
+
+  switch (pmName) {
+    case "bun": {
+      try {
+        await run("bun", ["pm", "cache", "clean"]);
+      } catch (error) {
+        log(`warn: bun cache clean failed (${error.message}). continuing.`);
+      }
+      await run("bun", ["add", "--dev", aliasSpec]);
+      break;
+    }
+    case "npm":
+      await run("npm", ["cache", "clean", "--force"]);
+      await run("npm", ["i", "--save-dev", aliasSpec]);
+      break;
+    case "pnpm":
+      await run("pnpm", ["store", "prune"]);
+      await run("pnpm", ["add", "--save-dev", aliasSpec]);
+      break;
+    case "yarn":
+      await run("yarn", ["cache", "clean"]);
+      await run("yarn", ["add", "--dev", aliasSpec]);
+      break;
+    default:
+      throw new Error(`Unsupported package manager: ${pmName}`);
+  }
 
   log(`done: stories/${folderName}, installed ${aliasSpec}`);
 }

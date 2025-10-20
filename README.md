@@ -7,10 +7,12 @@
 
 ## Requirements
 
-- `react`, `react-dom`, `tailwindcss@^4`
+- **Local development:** `bun` ≥ 1.1.30
+- **Peer dependencies:** `react`, `react-dom`, `tailwindcss@^4`
 
 ```bash
-npm i react react-dom tailwindcss
+bun add react react-dom tailwindcss
+# 또는 npm install react react-dom tailwindcss
 ```
 
 > Tailwind v4는 기본적으로 CSS 전용(@theme 등) 구성을 사용합니다. 별도 설정이 없다면 전역 CSS에 본 패키지의 스타일만 임포트하면 동작합니다.
@@ -20,7 +22,8 @@ npm i react react-dom tailwindcss
 ## Install
 
 ```bash
-npm i shadcn2
+bun add shadcn2
+# 또는 npm install shadcn2
 ```
 
 ---
@@ -75,7 +78,7 @@ export default function Page() {
    - 변경한 컴포넌트는 반드시 **`head` 디렉토리** 기준으로 Storybook을 작성/완성합니다.
    - Storybook 빌드 시 UI/스타일 이상이 없는지 확인합니다.
      ```bash
-     npm run sb:dev
+     bun run sb:dev
      ```
 
 3. **새 버전 퍼블리시 (vX.Y 태그 생성)**
@@ -84,7 +87,7 @@ export default function Page() {
    - package.json에 version을 변경합니다.
 
      ```bash
-     npm version minor   # 또는 patch, major
+     bun pm version minor   # 또는 patch, major
      git tag v0.2
      git push origin v0.2
      ```
@@ -95,7 +98,7 @@ export default function Page() {
 4. **snapshot**
 
    - 패키지 생성이 완료되면,
-   - npm run snapshot 을 통해 스냅샷을 보존합니다.(head폴더를 복제하고 레지스트리의 패키지를 연결하는 작업)
+   - `bun run snapshot`을 통해 스냅샷을 보존합니다. (head 폴더를 복제하고 레지스트리의 패키지를 연결하는 작업)
 
 5. **정상 동작 확인 및 main 머지**
 
@@ -114,7 +117,7 @@ export default function Page() {
 > - 작업: `feature/**`
 > - 검증: `head` 폴더에 현재 버전 스토리북 완성
 > - 배포: package.json버전 변경 및 `v*.*.*` 태그로 패키지 퍼블리시
-> - 구조 정리: `npm run snapshot`으로 자동처리
+> - 구조 정리: `bun run snapshot`으로 자동처리
 > - 통합: `main` 머지
 >
 > 이 워크플로우를 통해 버전별 스냅샷이 보존되고, `head`는 항상 “최신 개발 상태”를 유지합니다.

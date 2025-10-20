@@ -11,7 +11,11 @@ const stories = isProd
 export default {
   stories,
   framework: { name: "@storybook/react-vite", options: {} },
-  addons: ["@storybook/addon-docs", "@storybook/addon-links"],
+  addons: [
+    "@storybook/addon-docs",
+    "@storybook/addon-links",
+    "@storybook/addon-styling-webpack",
+  ],
   typescript: { reactDocgen: "react-docgen-typescript" },
   async viteFinal(config) {
     const { default: tsconfigPaths } = await import("vite-tsconfig-paths");

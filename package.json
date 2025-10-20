@@ -21,14 +21,14 @@
     "**/*.css"
   ],
   "scripts": {
-    "postbuild": "npx @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --minify",
+    "postbuild": "bunx --bun @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --minify",
     "build": "tsdown",
     "snapshot": "node ./scripts/snapshot-head.mjs",
-    "storybook:globals": "npx @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --watch",
-    "storybook:tailwind": "npx @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --watch",
+    "storybook:globals": "bunx --bun @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --watch",
+    "storybook:tailwind": "bunx --bun @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --watch",
     "storybook": "cross-env SB_MODE=dev storybook dev -p 6006",
-    "sb:dev": "concurrently --kill-others-on-fail --raw -n GLOBALS,TAILWIND,SB -c auto \"npm:storybook:globals\" \"npm:storybook:tailwind\" \"npm:storybook\"",
-    "prebuild-storybook": "npx @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --minify",
+    "sb:dev": "concurrently --kill-others-on-fail --raw -n GLOBALS,TAILWIND,SB -c auto \"bun run storybook:globals\" \"bun run storybook:tailwind\" \"bun run storybook\"",
+    "prebuild-storybook": "bunx --bun @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --minify",
     "build-storybook": "cross-env SB_MODE=prod storybook build"
   },
   "repository": {
@@ -113,5 +113,6 @@
     "tw-animate-css": "^1.3.8",
     "vaul": "^1.1.2",
     "zod": "^3.25.76"
-  }
+  },
+  "packageManager": "bun@1.1.30"
 }
