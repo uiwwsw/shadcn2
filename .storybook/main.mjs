@@ -15,6 +15,7 @@ if (isProd) {
 
 export default {
   stories,
+  staticDirs: ["../stories/assets"],
   framework: { name: "@storybook/react-vite", options: {} },
   addons: [
     "@storybook/addon-docs",
