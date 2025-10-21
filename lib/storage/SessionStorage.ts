@@ -4,12 +4,19 @@ import type { Storage } from "./Storage";
 
 export class SessionStorage implements Storage {
   public static canUse(): boolean {
+    if (
+      typeof window === "undefined" ||
+      typeof window.sessionStorage === "undefined"
+    ) {
+      return false;
+    }
+
     const TEST_KEY = generateTestKey();
 
     // when sessionStorage is not available, it throws an error.
     try {
-      sessionStorage.setItem(TEST_KEY, "test");
-      sessionStorage.removeItem(TEST_KEY);
+      window.sessionStorage.setItem(TEST_KEY, "test");
+      window.sessionStorage.removeItem(TEST_KEY);
       return true;
     } catch {
       return false;
@@ -17,18 +24,18 @@ export class SessionStorage implements Storage {
   }
 
   public get(key: string) {
-    return sessionStorage.getItem(key);
+    return window.sessionStorage.getItem(key);
   }
 
   public set(key: string, value: string) {
-    sessionStorage.setItem(key, value);
+    window.sessionStorage.setItem(key, value);
   }
 
   public remove(key: string) {
-    sessionStorage.removeItem(key);
+    window.sessionStorage.removeItem(key);
   }
 
   public clear() {
-    sessionStorage.clear();
+    window.sessionStorage.clear();
   }
 }

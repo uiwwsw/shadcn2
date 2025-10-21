@@ -4,12 +4,19 @@ import type { Storage } from "./Storage";
 
 export class LocalStorage implements Storage {
   public static canUse(): boolean {
+    if (
+      typeof window === "undefined" ||
+      typeof window.localStorage === "undefined"
+    ) {
+      return false;
+    }
+
     const TEST_KEY = generateTestKey();
 
     // when user blocks cookies, LocalStorage throws an error.
     try {
-      localStorage.setItem(TEST_KEY, "test");
-      localStorage.removeItem(TEST_KEY);
+      window.localStorage.setItem(TEST_KEY, "test");
+      window.localStorage.removeItem(TEST_KEY);
       return true;
     } catch {
       return false;
@@ -17,18 +24,18 @@ export class LocalStorage implements Storage {
   }
 
   public get(key: string) {
-    return localStorage.getItem(key);
+    return window.localStorage.getItem(key);
   }
 
   public set(key: string, value: string) {
-    localStorage.setItem(key, value);
+    window.localStorage.setItem(key, value);
   }
 
   public remove(key: string) {
-    localStorage.removeItem(key);
+    window.localStorage.removeItem(key);
   }
 
   public clear() {
-    localStorage.clear();
+    window.localStorage.clear();
   }
 }
