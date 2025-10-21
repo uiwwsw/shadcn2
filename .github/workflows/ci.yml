@@ -1,0 +1,202 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "release/**"
+    paths:
+      - "package.json"
+      - "bun.lock"
+      - "tsconfig.json"
+      - "tsconfig.*.json"
+      - "tailwind.config.cjs"
+      - "tailwind.config.storybook.cjs"
+      - ".storybook/**"
+      - "src/**"
+      - "stories/**"
+      - "lib/**"
+      - "hooks/**"
+      - "components/**"
+  pull_request:
+    paths:
+      - "package.json"
+      - "bun.lock"
+      - "tsconfig.json"
+      - "tsconfig.*.json"
+      - "tailwind.config.cjs"
+      - "tailwind.config.storybook.cjs"
+      - ".storybook/**"
+      - "src/**"
+      - "stories/**"
+      - "lib/**"
+      - "hooks/**"
+      - "components/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.1.30"
+  NODE_VERSION: "20"
+
+jobs:
+  build:
+    name: Build package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/bun
+            node_modules
+          key: ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Smoke tests
+        run: bun run smoke
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  storybook:
+    name: Build Storybook
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/bun
+            node_modules
+          key: ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build Storybook
+        run: bun run vercel-build-storybook
+
+      - name: Upload storybook artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook-static
+
+  deploy-storybook:
+    name: Deploy Storybook to Vercel
+    needs: storybook
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: storybook
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download storybook artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook-static
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Cache Bun CLI downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/bun
+          key: ${{ runner.os }}-bunx-${{ env.BUN_VERSION }}
+          restore-keys: |
+            ${{ runner.os }}-bunx-
+
+      - name: Deploy to Vercel
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_STORYBOOK_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_STORYBOOK_PROJECT_ID secrets are required" >&2
+            exit 1
+          fi
+          export VERCEL_ORG_ID
+          export VERCEL_PROJECT_ID
+          bunx --bun vercel pull --yes --environment=production \
+            --token "${VERCEL_TOKEN}"
+          bunx --bun vercel deploy storybook-static --prod --yes \
+            --token "${VERCEL_TOKEN}" \
+            > deployment.log
+          URL=$(grep -Eo 'https://[^ ]+' deployment.log | tail -n1)
+          if [ -z "$URL" ]; then
+            echo "Failed to extract deployment URL" >&2
+            cat deployment.log
+            exit 1
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          cat deployment.log
+
+      - name: Upload deployment log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vercel-deploy-log
+          path: deployment.log
+          if-no-files-found: warn

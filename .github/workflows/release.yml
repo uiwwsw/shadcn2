@@ -5,6 +5,10 @@ on:
     tags:
       - "v*"
 
+env:
+  NODE_VERSION: "20"
+  BUN_VERSION: "1.1.30"
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -14,26 +18,62 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: https://registry.npmjs.org/
+
+      - name: Determine publish eligibility
+        id: version-check
+        run: |
+          set -euo pipefail
+          PACKAGE_VERSION=$(node -p "require('./package.json').version")
+          RAW_REF="${GITHUB_REF#refs/tags/}"
+          NORMALIZED="${RAW_REF#v}"
+          NORMALIZED="${NORMALIZED#V}"
+          echo "package.json version : ${PACKAGE_VERSION}"
+          echo "tag version          : ${RAW_REF} (normalized: ${NORMALIZED})"
+          if [ "${PACKAGE_VERSION}" != "${NORMALIZED}" ]; then
+            echo "::notice:: Tag does not match package.json version; skipping publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
       - name: Setup Bun
+        if: steps.version-check.outputs.publish == 'true'
         uses: oven-sh/setup-bun@v1
         with:
-          bun-version: "1.1.30"
+          bun-version: ${{ env.BUN_VERSION }}
 
       - name: Install dependencies
+        if: steps.version-check.outputs.publish == 'true'
         run: bun install --frozen-lockfile
 
       - name: Configure npm auth
+        if: steps.version-check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
             echo "NODE_AUTH_TOKEN is required to publish" >&2
             exit 1
           fi
-          REGISTRY_HOST=$(node -p "new URL(require('./package.json').publishConfig.registry).host")
-          npm config set //${REGISTRY_HOST}/:_authToken "${NODE_AUTH_TOKEN}"
+          REGISTRY=${NPM_REGISTRY_OVERRIDE:-$(node -p "require('./package.json').publishConfig.registry")}
+          if [ -z "${REGISTRY}" ]; then
+            REGISTRY="https://registry.npmjs.org/"
+          fi
+          echo "Using registry: ${REGISTRY}"
+          {
+            echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}";
+            echo "registry=${REGISTRY}";
+            echo "always-auth=true";
+          } > "$HOME/.npmrc"
 
       - name: Publish package
+        if: steps.version-check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish
