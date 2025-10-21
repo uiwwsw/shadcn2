@@ -5,7 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { XIcon } from "lucide-react";
 
 import { cn } from "@/lib";
-import { Button } from "@/src";
+import { Button } from "@/components/ui/button";
 
 /**
  * @description
