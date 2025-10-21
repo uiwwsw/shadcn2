@@ -9,6 +9,12 @@ const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   parameters: {
     layout: "centered",
+    docs: {
+      description: {
+        component:
+          "체크박스는 단일 옵션의 선택 여부를 표시하며 비활성화 및 제어형 상태를 모두 지원합니다.",
+      },
+    },
   },
   argTypes: {
     checked: {

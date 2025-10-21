@@ -7,11 +7,7 @@ type StepProps = PropsWithChildren<{
 }>;
 
 /**
- * Step 컴포넌트
- * @param {ReactElement[]} [children] - 자식 컴포넌트
- * @param {boolean} [release] - 릴리즈 모드
- * @param {number} step - 현재 스텝 번호
- * @returns {JSX.Element} Step 컴포넌트
+ * `Step` 컴포넌트는 다중 단계를 순차적으로 전환하며 애니메이션으로 전환 과정을 자연스럽게 보여줍니다.
  */
 function Step({ children, release, step }: StepProps) {
   if (release) return children;

@@ -13,6 +13,12 @@ const meta = {
   title: "components/Sonner",
   parameters: {
     layout: "centered",
+    docs: {
+      description: {
+        component:
+          "Sonner 기반 토스트 알림으로, 위치와 지속 시간, 테마 등을 Storybook 컨트롤로 조정하며 다양한 토스트 API를 체험할 수 있습니다.",
+      },
+    },
   },
   argTypes: {
     position: {

@@ -19,6 +19,12 @@ const meta = {
   component: DialogContent, // 실제 렌더는 Root+Trigger+Content 조합
   parameters: {
     layout: "centered",
+    docs: {
+      description: {
+        component:
+          "다이얼로그는 루트, 트리거, 콘텐츠 조합으로 모달 대화 상자를 구성하며 헤더와 푸터 영역을 자유롭게 구성할 수 있습니다.",
+      },
+    },
   },
 } satisfies Meta<typeof DialogContent>;
 

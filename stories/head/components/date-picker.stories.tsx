@@ -1,8 +1,5 @@
 /**
- * @file DatePicker.stories.tsx
- * @description CSF3 stories for the upgraded DatePicker.
- * - Covers default/controlled, min/max, disabled matchers, clear/today, locale, form integration, readOnly/disabled, and keep-open behavior
- * - Assumes Tailwind + shadcn/ui are already loaded in Storybook preview
+ * 향상된 DatePicker 컴포넌트의 사용 예제를 모은 Storybook 파일입니다.
  */
 
 import * as React from "react";
@@ -19,6 +16,12 @@ const meta = {
   parameters: {
     layout: "centered",
     controls: { expanded: true },
+    docs: {
+      description: {
+        component:
+          "단일 날짜 선택과 범위 제한, 초기화/오늘 버튼, 폼 연동 등 다양한 시나리오를 아우르는 고급 날짜 선택기를 제공합니다.",
+      },
+    },
   },
   decorators: [
     (Story) => (
@@ -43,14 +46,14 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Default (Uncontrolled) */
+/** 기본 (비제어) */
 export const Default: Story = {
   args: {
     defaultValue: null,
   },
 };
 
-/** Controlled: external state drives value */
+/** 제어형: 외부 상태로 값 관리 */
 export const Controlled: Story = {
   render: () => {
     const [val, setVal] = React.useState<Date | null>(new Date());
@@ -65,7 +68,7 @@ export const Controlled: Story = {
   },
 };
 
-/** With min/max and custom disabled matcher */
+/** 최소/최대 및 사용자 정의 비활성 조건 */
 export const WithMinMaxAndDisabled: Story = {
   args: {
     minDate: new Date(2024, 0, 1),
@@ -76,7 +79,7 @@ export const WithMinMaxAndDisabled: Story = {
   },
 };
 
-/** Clear/Today controls + keep popover open toggle */
+/** 초기화/오늘 버튼 및 닫힘 동작 토글 */
 export const WithClearAndToday: Story = {
   args: {
     clearable: true,
@@ -85,7 +88,7 @@ export const WithClearAndToday: Story = {
   },
 };
 
-/** Keep popover open on select (closeOnSelect=false) */
+/** 선택 후에도 팝오버 유지 (closeOnSelect=false) */
 export const KeepOpenOnSelect: Story = {
   args: {
     closeOnSelect: false,
@@ -93,7 +96,7 @@ export const KeepOpenOnSelect: Story = {
   },
 };
 
-/** Locale & formatting (Korean) */
+/** 로케일 및 포맷팅 (한국어) */
 export const LocaleKO: Story = {
   args: {
     locale: ko,
@@ -102,7 +105,7 @@ export const LocaleKO: Story = {
   },
 };
 
-/** readOnly & disabled variants */
+/** 읽기 전용 및 비활성 상태 */
 export const ReadOnlyAndDisabled: Story = {
   render: () => (
     <div className="space-y-4">
@@ -118,7 +121,7 @@ export const ReadOnlyAndDisabled: Story = {
   ),
 };
 
-/** Form integration: hidden input posts yyyy-MM-dd */
+/** 폼 연동: hidden input으로 yyyy-MM-dd 전송 */
 export const InsideForm: Story = {
   render: () => {
     const [posted, setPosted] = React.useState<string>("");
@@ -143,7 +146,7 @@ export const InsideForm: Story = {
   },
 };
 
-/** Visual regression for clear button presence */
+/** 초기 값이 있는 상태에서 Clear 버튼 확인 */
 export const WithDefaultValueClearable: Story = {
   args: {
     defaultValue: new Date(),

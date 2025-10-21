@@ -6,6 +6,9 @@ import { CheckIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * `Checkbox` 컴포넌트는 Radix UI 기반으로 제작된 체크 상태 입력 요소로 접근성과 테마에 맞춘 스타일을 제공합니다.
+ */
 function Checkbox({
   className,
   ...props

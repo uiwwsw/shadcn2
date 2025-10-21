@@ -105,6 +105,9 @@ export type DatePickerProps = {
  *   formatStr="PP"
  * />
  */
+/**
+ * `DatePicker` 컴포넌트는 날짜 선택, 범위 제한, 오늘/초기화 버튼 등을 포함한 고급 단일 날짜 선택기입니다.
+ */
 export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
   (
     {

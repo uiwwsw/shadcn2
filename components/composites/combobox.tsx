@@ -61,17 +61,7 @@ type ComboboxMultipleProps = CommonProps & MultipleProps;
 function Combobox(props: ComboboxSingleProps): React.JSX.Element;
 function Combobox(props: ComboboxMultipleProps): React.JSX.Element;
 /**
- * Combobox
- *
- * - `multiple` 판별자로 단일/다중 모드를 타입 안전하게 지원합니다.
- * - 내부 상태 표현은 항상 `string[]` 로 정규화하여 UI 로직을 공통 처리합니다.
- * - 외부 API는 단일 모드에서 `onSelect(value: string)`,
- *   다중 모드에서 `onSelect(values: string[])` 를 사용합니다.
- *
- * @remarks
- * - `value`, `defaultValue`는 단일/다중에 따라 `string | string[]` 형태이며,
- *   내부에서는 배열 형태로만 관리합니다.
- * - `onClose`는 Popover 가 닫힐 때 호출됩니다.
+ * `Combobox` 컴포넌트는 단일/다중 선택을 모두 지원하는 검색형 선택 UI를 제공합니다.
  */
 function Combobox(props: ComboboxProps) {
   const {

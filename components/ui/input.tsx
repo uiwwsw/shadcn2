@@ -180,6 +180,9 @@ export type InputProps = Omit<
  * - tel: 한국형 하이픈 자동 포맷, onValueChange엔 하이픈 제거 숫자 전달
  * - text/password: 기존 그대로
  */
+/**
+ * `Input` 컴포넌트는 다양한 변형과 크기, 통화/숫자 포맷팅 옵션을 포함한 텍스트 입력 필드를 제공합니다.
+ */
 function Input({
   className,
   type = "text",

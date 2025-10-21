@@ -42,11 +42,11 @@ const meta: Meta<React.ComponentProps<typeof Combobox>> = {
     docs: {
       description: {
         component: [
-          "- `multiple=false`(기본): 단일 선택, 선택 시 Popover 자동 닫힘",
-          "- `multiple=true`: 다중 선택, 체크 토글 방식",
-          "- `onSelect`: 단일=string | undefined, 다중=string[] | undefined",
-          "- `onClose`: Popover 닫힐 때 호출",
-          "- 내부적으로 선택 상태는 배열 형태로 정규화됩니다.",
+          "- **단일 모드**: 기본값인 `multiple=false`에서는 한 항목만 선택하며 선택 즉시 팝오버가 닫힙니다.",
+          "- **다중 모드**: `multiple=true`로 지정하면 여러 항목을 체크박스처럼 선택할 수 있습니다.",
+          "- **선택 이벤트**: `onSelect`는 단일 모드에서는 문자열, 다중 모드에서는 문자열 배열을 반환합니다.",
+          "- **닫힘 이벤트**: `onClose`는 사용자가 팝오버를 닫을 때마다 호출됩니다.",
+          "- **상태 정규화**: 내부에서는 항상 배열 형태로 값을 관리해 일관된 UI 로직을 유지합니다.",
         ].join("\n"),
       },
     },

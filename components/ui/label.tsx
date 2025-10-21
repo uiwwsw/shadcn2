@@ -5,6 +5,9 @@ import * as LabelPrimitive from "@radix-ui/react-label";
 
 import { cn } from "@/lib";
 
+/**
+ * `Label` 컴포넌트는 폼 컨트롤과 연결되는 텍스트 라벨을 렌더링하며 비활성화 상태 스타일을 지원합니다.
+ */
 function Label({
   className,
   ...props

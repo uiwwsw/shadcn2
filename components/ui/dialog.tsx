@@ -7,12 +7,18 @@ import { XIcon } from "lucide-react";
 import { cn } from "@/lib";
 import { Button } from "@/src";
 
+/**
+ * `Dialog` 컴포넌트는 모달 대화 상자의 루트를 제어하며 열림 상태와 동작을 제공합니다.
+ */
 function Dialog({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
+/**
+ * `DialogTrigger` 컴포넌트는 다이얼로그를 열기 위한 트리거 요소를 렌더링합니다.
+ */
 function DialogTrigger({
   children,
   asChild,
@@ -32,12 +38,18 @@ function DialogTrigger({
   );
 }
 
+/**
+ * `DialogPortal` 컴포넌트는 다이얼로그 콘텐츠를 포털로 렌더링해 DOM 트리 외부에 배치합니다.
+ */
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 }
 
+/**
+ * `DialogClose` 컴포넌트는 다이얼로그를 닫을 수 있는 버튼 또는 래퍼 역할을 수행합니다.
+ */
 function DialogClose({
   children,
   asChild,
@@ -57,6 +69,9 @@ function DialogClose({
   );
 }
 
+/**
+ * `DialogOverlay` 컴포넌트는 다이얼로그 배경을 어둡게 처리하여 포커스를 강조합니다.
+ */
 function DialogOverlay({
   className,
   ...props
@@ -73,6 +88,9 @@ function DialogOverlay({
   );
 }
 
+/**
+ * `DialogContent` 컴포넌트는 다이얼로그 내부 구조와 닫기 버튼 표시를 담당합니다.
+ */
 function DialogContent({
   className,
   children,
@@ -107,6 +125,9 @@ function DialogContent({
   );
 }
 
+/**
+ * `DialogHeader` 컴포넌트는 다이얼로그 상단 영역을 구성하여 제목과 부가 설명을 정렬합니다.
+ */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -117,6 +138,9 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * `DialogFooter` 컴포넌트는 다이얼로그 하단 액션 영역을 정렬합니다.
+ */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -130,6 +154,9 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * `DialogTitle` 컴포넌트는 다이얼로그 제목을 의미론적으로 렌더링합니다.
+ */
 function DialogTitle({
   className,
   ...props
@@ -143,6 +170,9 @@ function DialogTitle({
   );
 }
 
+/**
+ * `DialogDescription` 컴포넌트는 다이얼로그 설명 텍스트를 표시합니다.
+ */
 function DialogDescription({
   className,
   ...props

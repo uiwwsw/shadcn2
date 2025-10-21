@@ -41,6 +41,9 @@ const buttonVariants = cva(
   }
 );
 
+/**
+ * `Button` 컴포넌트는 다양한 변형과 크기를 지원하며 로딩 상태에 따른 접근성 속성을 자동으로 처리합니다.
+ */
 function Button({
   className,
   variant,

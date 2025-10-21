@@ -86,22 +86,7 @@ export interface PaginatorProps {
 }
 
 /**
- * Paginator
- *
- * 컨트롤드 페이징 컴포넌트.
- * - 렌더링은 shadcn 스타일 Pagination 프리미티브(shadcn2)를 사용
- * - 페이지 이동은 onPageChange 콜백으로 부모가 제어
- * - 필요 시 getHref로 의미 있는 링크를 제공(SSR/SEO/오른쪽 클릭 등)
- *
- * Usage:
- * ```tsx
- * const [page, setPage] = useState(1);
- * <Paginator
- *   totalPages={42}
- *   currentPage={page}
- *   onPageChange={(p) => setPage(p)}
- * />
- * ```
+ * `Paginator` 컴포넌트는 총 페이지 수와 현재 페이지를 기반으로 페이지 네비게이션을 제어형으로 렌더링합니다.
  */
 const Paginator: React.FC<PaginatorProps> = ({
   totalPages,
