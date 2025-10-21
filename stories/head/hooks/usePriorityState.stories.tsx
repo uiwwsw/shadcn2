@@ -1,7 +1,6 @@
 // stories/usePriorityState.stories.tsx
 import * as React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
-import { useArgs } from "storybook/preview-api";
+import type { Meta, StoryObj, StoryContext } from "@storybook/react";
 import { usePriorityState } from "shadcn2";
 
 type DemoProps = {
@@ -152,8 +151,11 @@ export const Controlled_Value: Story = {
     value2: undefined,
     value3: undefined,
   },
-  render: (args) => {
-    const [, setArgs] = useArgs();
+  render: (args, rawContext) => {
+    const context = rawContext as StoryContext<DemoProps>;
+    const setArgs = (next: Partial<DemoProps>) => {
+      context.updateArgs?.(next);
+    };
     return (
       <div className="space-y-3">
         <Demo {...args} />
@@ -194,8 +196,11 @@ export const Props_Clear_Flow: Story = {
     value2: undefined,
     value3: undefined,
   },
-  render: (args) => {
-    const [, setArgs] = useArgs();
+  render: (args, rawContext) => {
+    const context = rawContext as StoryContext<DemoProps>;
+    const setArgs = (next: Partial<DemoProps>) => {
+      context.updateArgs?.(next);
+    };
     return (
       <div className="space-y-3">
         <Demo {...args} />
@@ -241,8 +246,11 @@ export const MultiSource_Priority: Story = {
     value2: "v2",
     value3: "v3",
   },
-  render: (args) => {
-    const [, setArgs] = useArgs();
+  render: (args, rawContext) => {
+    const context = rawContext as StoryContext<DemoProps>;
+    const setArgs = (next: Partial<DemoProps>) => {
+      context.updateArgs?.(next);
+    };
     return (
       <div className="space-y-3">
         <Demo {...args} />

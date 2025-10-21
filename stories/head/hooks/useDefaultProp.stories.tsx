@@ -1,7 +1,6 @@
 // stories/select.stories.tsx
 import * as React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
-import { useArgs } from "storybook/preview-api";
+import type { Meta, StoryObj, StoryContext } from "@storybook/react";
 import { useDefaultProp } from "shadcn2";
 /**
  * 왜 useDefaultProp 인가?
@@ -160,8 +159,11 @@ export const DefaultValue_Changes: Story = {
       },
     },
   },
-  render: (args) => {
-    const [, setArgs] = useArgs();
+  render: (args, rawContext) => {
+    const context = rawContext as StoryContext<DemoProps>;
+    const setArgs = (next: Partial<DemoProps>) => {
+      context.updateArgs?.(next);
+    };
     return (
       <div className="space-y-3">
         <Remounter>
@@ -215,8 +217,11 @@ export const Controlled_Value_Changes: Story = {
       },
     },
   },
-  render: (args) => {
-    const [, setArgs] = useArgs();
+  render: (args, rawContext) => {
+    const context = rawContext as StoryContext<DemoProps>;
+    const setArgs = (next: Partial<DemoProps>) => {
+      context.updateArgs?.(next);
+    };
     return (
       <div className="space-y-3">
         <Demo {...args} />
