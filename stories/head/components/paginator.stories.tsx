@@ -1,13 +1,12 @@
 // src/components/ui/pagination/Paginator.stories.tsx
 /**
- * Storybook 9 — useArgs는 데코레이터/스토리 함수 안에서만!
- * - 데코레이터가 useArgs로 currentPage를 갱신하고, onPageChange/getHref를 주입
+ * Storybook 9 — 데코레이터 내부에서만 스토리 args를 갱신!
+ * - `context.updateArgs`로 currentPage를 동기화하고, onPageChange/getHref를 주입
  * - 각 스토리는 순수 args만 선언
  */
 
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj, StoryContext } from "@storybook/react";
 import { userEvent, within, expect } from "@storybook/test";
-import { useArgs } from "storybook/preview-api";
 // 라이브러리 경로에 맞게 조정하세요
 import { Paginator, type PaginatorProps } from "shadcn2";
 import "shadcn2/globals.css";
@@ -15,23 +14,21 @@ import "shadcn2/globals.css";
 const meta = {
   title: "components/Paginator",
   component: Paginator,
-  // ✅ 데코레이터 내부에서만 useArgs 호출
+  // ✅ 데코레이터 내부에서만 context.updateArgs 접근
   decorators: [
-    (Story, context) => {
-      const [{ currentPage, ...restArgs }, updateArgs] =
-        useArgs<PaginatorProps>();
+    (Story, rawContext) => {
+      const context = rawContext as StoryContext<PaginatorProps>;
+      const { updateArgs } = context;
+      const baseArgs = context.args as PaginatorProps;
+      const initialArgs = context.initialArgs as PaginatorProps | undefined;
 
       const args: PaginatorProps = {
-        // 스토리 설정 유지
-        ...(restArgs as PaginatorProps),
-        currentPage: currentPage ?? context.args.currentPage,
-        // 데모용 href(실제 라우팅은 프로젝트 상황에 맞게 교체)
+        ...baseArgs,
+        currentPage: baseArgs.currentPage ?? initialArgs?.currentPage ?? 1,
         getHref: (p: number) => `?page=${p}`,
-        // 클릭 시 스토리 args 동기화
         onPageChange: (p, e) => {
-          updateArgs({ currentPage: p });
-          // 외부에서 onPageChange를 넘겼다면 그대로 호출되도록 병합
-          const userOnChange = (context.args as PaginatorProps).onPageChange;
+          updateArgs?.({ currentPage: p });
+          const userOnChange = baseArgs.onPageChange;
           userOnChange?.(p, e);
         },
       };
