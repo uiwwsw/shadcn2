@@ -48,10 +48,10 @@ const meta: Meta<React.ComponentProps<typeof Button>> = {
     docs: {
       description: {
         component: [
-          "- **variants**: `default`, `none`, `home/primary`",
-          "- **sizes**: `default`, `none`, `icon`, `home/sm`, `home/lg`",
-          "- **로딩**: `isLoading`을 true로 지정하거나, 클릭 핸들러가 Promise를 반환하면 내부 `useLoading`로 자동 처리",
-          '- **접근성**: 로딩 시 `aria-busy`, `aria-disabled`, `role="status"`(조건부) 세팅',
+          "- **변형(variant)**: `default`, `none`, `home/primary` 값을 제공하여 상황에 맞는 스타일을 선택할 수 있습니다.",
+          "- **크기(size)**: `default`, `none`, `icon`, `home/sm`, `home/lg` 옵션으로 버튼 크기를 조절합니다.",
+          "- **로딩 처리**: `isLoading`을 true로 설정하거나 클릭 핸들러가 Promise를 반환하면 내부 `useLoading` 훅이 자동으로 로딩 상태를 관리합니다.",
+          "- **접근성**: 로딩 중에는 `aria-busy`, `aria-disabled`, 조건부 `role=\"status\"` 속성으로 보조기기 대응을 강화합니다.",
         ].join("\n"),
       },
     },

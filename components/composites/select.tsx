@@ -51,21 +51,7 @@ export type Select2Props = {
 };
 
 /**
- * @component Select2
- * @description
- * 가장 단순한 API로 사용하는 Select 컴포넌트.
- * - `options`와 `value`(또는 `defaultValue`)만 주면 됨.
- * - 나머지 동작(키보드, 스크롤, 체크 인디케이터, 포지션 등)은 내부 처리.
- *
- * @example
- * <Select2
- *   options={[
- *     { label: "JavaScript", value: "js" },
- *     { label: "TypeScript", value: "ts" },
- *   ]}
- *   value={value}
- *   onChange={setValue}
- * />
+ * `Select` 컴포넌트는 옵션 목록에서 단일 값을 선택하는 표준 드롭다운 UI를 제공합니다.
  */
 export function Select({
   options,

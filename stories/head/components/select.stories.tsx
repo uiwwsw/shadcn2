@@ -5,9 +5,7 @@ import { Select, type SelectOption } from "shadcn2";
 import "shadcn2/globals.css";
 
 /**
- * Select Stories
- * - 단순 API: options + (value|defaultValue) + onChange
- * - 제어형/비제어 예시, 사이즈, 긴 목록 스크롤, 비활성, 포지션 예시 포함
+ * Select 컴포넌트의 다양한 사용 예시를 정리한 Storybook 파일입니다.
  */
 
 const baseOptions: SelectOption[] = [

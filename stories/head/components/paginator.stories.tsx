@@ -38,25 +38,31 @@ const meta = {
   ],
   parameters: {
     layout: "centered",
-    docs: { source: { type: "code" } },
+    docs: {
+      source: { type: "code" },
+      description: {
+        component:
+          "Paginator는 총 페이지 수와 현재 페이지를 기반으로 이전/다음 화살표와 페이지 번호를 제공하는 제어형 페이지네이션 컴포넌트입니다.",
+      },
+    },
   },
   tags: ["autodocs"],
   argTypes: {
     totalPages: {
       control: { type: "number", min: 1, max: 200, step: 1 },
-      description: "Total number of pages (>=1)",
+      description: "전체 페이지 수(최소 1 이상)입니다.",
     },
     currentPage: {
       control: { type: "number", min: 1, step: 1 },
-      description: "Currently selected page (1-based)",
+      description: "현재 선택된 페이지 번호(1부터 시작)입니다.",
     },
     siblingCount: {
       control: { type: "number", min: 0, max: 5, step: 1 },
-      description: "How many neighbors to show around the active page",
+      description: "활성 페이지 양옆에 표시할 페이지 수를 지정합니다.",
     },
     disableEdgeArrows: {
       control: { type: "boolean" },
-      description: "Disable previous/next links at the edges",
+      description: "처음과 마지막 페이지에서 이전/다음 화살표를 비활성화할지 여부입니다.",
     },
     // 데코레이터가 공급하므로 스토리 컨트롤에서는 숨김
     getHref: { table: { disable: true } },

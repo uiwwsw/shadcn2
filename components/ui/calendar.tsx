@@ -11,6 +11,9 @@ import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 import { cn } from "@/lib";
 import { Button, buttonVariants } from "@/components/ui/button";
 
+/**
+ * `Calendar` 컴포넌트는 `react-day-picker`를 래핑하여 한국어 환경에 맞춘 내비게이션과 스타일을 제공하는 날짜 선택기입니다.
+ */
 function Calendar({
   className,
   classNames,
