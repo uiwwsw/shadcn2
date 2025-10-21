@@ -8,6 +8,16 @@ import {
 import { cn } from "@/lib";
 import { Button, buttonVariants } from "@/components/ui/button";
 
+/**
+ * @description
+ * `Pagination` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"nav">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Pagination {...props} />
+ */
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -20,6 +30,16 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   );
 }
 
+/**
+ * @description
+ * `PaginationContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"ul">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationContent {...props} />
+ */
 function PaginationContent({
   className,
   ...props
@@ -33,6 +53,16 @@ function PaginationContent({
   );
 }
 
+/**
+ * @description
+ * `PaginationItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"li">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationItem {...props} />
+ */
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
 }
@@ -42,6 +72,16 @@ type PaginationLinkProps = {
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">;
 
+/**
+ * @description
+ * `PaginationLink` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {PaginationLinkProps} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationLink {...props} />
+ */
 function PaginationLink({
   className,
   isActive,
@@ -65,6 +105,16 @@ function PaginationLink({
   );
 }
 
+/**
+ * @description
+ * `PaginationPrevious` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PaginationLink>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationPrevious {...props} />
+ */
 function PaginationPrevious({
   className,
   ...props
@@ -82,6 +132,16 @@ function PaginationPrevious({
   );
 }
 
+/**
+ * @description
+ * `PaginationNext` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PaginationLink>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationNext {...props} />
+ */
 function PaginationNext({
   className,
   ...props
@@ -99,6 +159,16 @@ function PaginationNext({
   );
 }
 
+/**
+ * @description
+ * `PaginationEllipsis` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"span">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PaginationEllipsis {...props} />
+ */
 function PaginationEllipsis({
   className,
   ...props

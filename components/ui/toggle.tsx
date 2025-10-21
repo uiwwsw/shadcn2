@@ -28,6 +28,16 @@ const toggleVariants = cva(
   }
 );
 
+/**
+ * @description
+ * `Toggle` 컴포넌트는 켜짐/꺼짐 상태를 가진 버튼으로, 다양한 변형과 크기를 제공하는 토글 액션 UI입니다.
+ *
+ * @param {React.ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>} props - 토글 상태와 스타일을 제어하는 속성입니다.
+ * @returns {JSX.Element} 선택 상태를 표현하는 토글 버튼을 반환합니다.
+ *
+ * @example
+ * <Toggle pressed={isOn} onPressedChange={setOn}>On</Toggle>
+ */
 function Toggle({
   className,
   variant,

@@ -5,30 +5,80 @@ import { Drawer as DrawerPrimitive } from "vaul";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Drawer` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Drawer {...props} />
+ */
 function Drawer({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />;
 }
 
+/**
+ * @description
+ * `DrawerTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerTrigger {...props} />
+ */
 function DrawerTrigger({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
+/**
+ * @description
+ * `DrawerPortal` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Portal>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerPortal {...props} />
+ */
 function DrawerPortal({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />;
 }
 
+/**
+ * @description
+ * `DrawerClose` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Close>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerClose {...props} />
+ */
 function DrawerClose({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
 
+/**
+ * @description
+ * `DrawerOverlay` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Overlay>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerOverlay {...props} />
+ */
 function DrawerOverlay({
   className,
   ...props
@@ -45,6 +95,16 @@ function DrawerOverlay({
   );
 }
 
+/**
+ * @description
+ * `DrawerContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerContent {...props} />
+ */
 function DrawerContent({
   className,
   children,
@@ -72,6 +132,16 @@ function DrawerContent({
   );
 }
 
+/**
+ * @description
+ * `DrawerHeader` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerHeader {...props} />
+ */
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -85,6 +155,16 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * @description
+ * `DrawerFooter` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerFooter {...props} />
+ */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -95,6 +175,16 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/**
+ * @description
+ * `DrawerTitle` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Title>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerTitle {...props} />
+ */
 function DrawerTitle({
   className,
   ...props
@@ -108,6 +198,16 @@ function DrawerTitle({
   );
 }
 
+/**
+ * @description
+ * `DrawerDescription` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DrawerPrimitive.Description>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <DrawerDescription {...props} />
+ */
 function DrawerDescription({
   className,
   ...props

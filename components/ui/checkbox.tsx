@@ -9,6 +9,16 @@ import { cn } from "@/lib";
 /**
  * `Checkbox` 컴포넌트는 Radix UI 기반으로 제작된 체크 상태 입력 요소로 접근성과 테마에 맞춘 스타일을 제공합니다.
  */
+/**
+ * @description
+ * `Checkbox` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof CheckboxPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Checkbox {...props} />
+ */
 function Checkbox({
   className,
   ...props

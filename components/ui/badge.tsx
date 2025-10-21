@@ -25,6 +25,16 @@ const badgeVariants = cva(
   }
 );
 
+/**
+ * @description
+ * `Badge` 컴포넌트는 상태나 라벨을 표시하기 위한 작은 뱃지 UI를 제공하며 다양한 변형을 지원합니다.
+ *
+ * @param {React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }} props - 뱃지 스타일과 렌더링 요소를 제어하는 속성입니다.
+ * @returns {JSX.Element} 지정된 변형과 내용을 가진 뱃지를 반환합니다.
+ *
+ * @example
+ * <Badge variant="secondary">신규</Badge>
+ */
 function Badge({
   className,
   variant,

@@ -7,7 +7,19 @@ type StepProps = PropsWithChildren<{
 }>;
 
 /**
+ * @description
  * `Step` 컴포넌트는 다중 단계를 순차적으로 전환하며 애니메이션으로 전환 과정을 자연스럽게 보여줍니다.
+ * `step` 인덱스를 변경하면 현재 단계에 해당하는 자식만 렌더링하고 나머지는 애니메이션과 함께 전환됩니다.
+ *
+ * @param {StepProps} props - 현재 단계 인덱스와 해제 여부 등을 포함한 속성입니다.
+ * @returns {JSX.Element | null} 지정된 단계의 콘텐츠를 반환하며 범위를 벗어나면 `null`을 반환합니다.
+ *
+ * @example
+ * <Step step={current}>
+ *   <StepOne />
+ *   <StepTwo />
+ *   <StepThree />
+ * </Step>
  */
 function Step({ children, release, step }: StepProps) {
   if (release) return children;

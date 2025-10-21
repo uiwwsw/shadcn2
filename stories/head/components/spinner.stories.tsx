@@ -21,7 +21,7 @@ const meta: Meta<typeof Spinner> = {
   argTypes: {
     className: {
       control: "text",
-      description: "추가 Tailwind 클래스나 사용자 정의 클래스를 지정합니다.",
+      description: "추가 스타일 클래스를 지정합니다.",
     },
   },
   args: {

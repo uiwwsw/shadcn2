@@ -33,7 +33,17 @@ type WithOptionalClassName = PropsWithChildren<{ className?: string }>;
  * - 동일한 참조 비교(`===`)로 대상을 식별하기 때문에 `SlotPlaceholder`처럼 고정된 노드를 사용하는 것이 좋습니다.
  */
 const Slot = (children: ReactNode): React.FC<WithOptionalClassName> =>
-  function SlotComponent(props: WithOptionalClassName): ReactElement | null {
+  /**
+ * @description
+ * `SlotComponent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {WithOptionalClassName} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SlotComponent {...props} />
+ */
+function SlotComponent(props: WithOptionalClassName): ReactElement | null {
     if (isValidElement<WithOptionalClassName>(children)) {
       const mergedChildren = Children.map(props.children, (child) =>
         child === children ? children.props.children : child

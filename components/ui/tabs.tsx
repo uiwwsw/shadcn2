@@ -5,6 +5,16 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Tabs` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof TabsPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Tabs {...props} />
+ */
 function Tabs({
   className,
   ...props
@@ -18,6 +28,16 @@ function Tabs({
   );
 }
 
+/**
+ * @description
+ * `TabsList` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof TabsPrimitive.List>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <TabsList {...props} />
+ */
 function TabsList({
   className,
   ...props
@@ -34,6 +54,16 @@ function TabsList({
   );
 }
 
+/**
+ * @description
+ * `TabsTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof TabsPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <TabsTrigger {...props} />
+ */
 function TabsTrigger({
   className,
   ...props
@@ -50,6 +80,16 @@ function TabsTrigger({
   );
 }
 
+/**
+ * @description
+ * `TabsContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof TabsPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <TabsContent {...props} />
+ */
 function TabsContent({
   className,
   ...props

@@ -6,12 +6,32 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `DropdownMenu` 컴포넌트는 Radix Dropdown Menu 루트를 구성해 열림 상태를 제어합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Root>} props - 드롭다운 메뉴 루트의 상태와 이벤트를 제어하는 속성입니다.
+ * @returns {JSX.Element} 드롭다운 메뉴 루트 요소를 반환합니다.
+ *
+ * @example
+ * <DropdownMenu>
+ *   <DropdownMenuTrigger>열기</DropdownMenuTrigger>
+ *   <DropdownMenuContent>...</DropdownMenuContent>
+ * </DropdownMenu>
+ */
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
 }
 
+/**
+ * @description
+ * `DropdownMenuPortal` 컴포넌트는 메뉴 콘텐츠를 포털로 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Portal>} props - 포털 위치를 제어하는 속성입니다.
+ * @returns {JSX.Element} 포털 요소를 반환합니다.
+ */
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
@@ -20,6 +40,13 @@ function DropdownMenuPortal({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuTrigger` 컴포넌트는 메뉴를 여는 트리거 요소를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>} props - 트리거 동작을 정의하는 속성입니다.
+ * @returns {JSX.Element} 드롭다운 트리거 요소를 반환합니다.
+ */
 function DropdownMenuTrigger({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -31,6 +58,13 @@ function DropdownMenuTrigger({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuContent` 컴포넌트는 메뉴 본문을 렌더링하고 포지셔닝과 애니메이션을 제어합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Content>} props - 메뉴 콘텐츠의 위치와 스타일을 제어하는 속성입니다.
+ * @returns {JSX.Element} 포털에 렌더링되는 메뉴 콘텐츠를 반환합니다.
+ */
 function DropdownMenuContent({
   className,
   sideOffset = 4,
@@ -51,6 +85,13 @@ function DropdownMenuContent({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuGroup` 컴포넌트는 메뉴 항목을 그룹화하는 컨테이너입니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Group>} props - 그룹 콘텐츠를 정의하는 속성입니다.
+ * @returns {JSX.Element} 그룹 래퍼를 반환합니다.
+ */
 function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
@@ -59,6 +100,13 @@ function DropdownMenuGroup({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuItem` 컴포넌트는 선택 가능한 기본 메뉴 항목을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.Item> & { inset?: boolean; variant?: "default" | "destructive"; }} props - 항목 내용과 변형을 제어하는 속성입니다.
+ * @returns {JSX.Element} 상호작용 가능한 메뉴 항목을 반환합니다.
+ */
 function DropdownMenuItem({
   className,
   inset,
@@ -82,6 +130,13 @@ function DropdownMenuItem({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuCheckboxItem` 컴포넌트는 체크 가능한 메뉴 항목을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>} props - 체크 상태와 표시를 제어하는 속성입니다.
+ * @returns {JSX.Element} 체크 가능한 메뉴 항목을 반환합니다.
+ */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -108,6 +163,13 @@ function DropdownMenuCheckboxItem({
   );
 }
 
+/**
+ * @description
+ * `DropdownMenuRadioGroup` 컴포넌트는 라디오 그룹을 구성해 단일 선택을 제공합니다.
+ *
+ * @param {React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>} props - 라디오 그룹 동작을 제어하는 속성입니다.
+ * @returns {JSX.Element} 라디오 그룹 래퍼를 반환합니다.
+ */
 function DropdownMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {

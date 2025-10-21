@@ -94,19 +94,20 @@ export type DatePickerProps = {
 };
 
 /**
- * @component DatePicker
+ * @description
+ * `DatePicker` 컴포넌트는 단일 날짜를 선택하기 위한 팝오버 기반 UI로, 최소/최대 범위 제한과 오늘/초기화 버튼,
+ * 제어형·비제어형 상태를 모두 지원합니다. 폼 제출 시 ISO 문자열을 hidden input으로 전달할 수 있습니다.
+ *
+ * @param {DatePickerProps} props - 날짜 선택 동작을 제어하기 위한 속성 컬렉션입니다.
+ * @returns {JSX.Element} 날짜 선택 버튼과 캘린더 팝오버를 포함하는 컴포넌트를 반환합니다.
+ *
  * @example
- * <DatePicker
- *   value={date}
- *   onChange={setDate}
- *   minDate={new Date(2020, 0, 1)}
- *   maxDate={new Date(2030, 11, 31)}
- *   locale={ko}
- *   formatStr="PP"
- * />
- */
-/**
- * `DatePicker` 컴포넌트는 날짜 선택, 범위 제한, 오늘/초기화 버튼 등을 포함한 고급 단일 날짜 선택기입니다.
+ * function Example() {
+ *   const [date, setDate] = React.useState<Date | null>(null);
+ *   return (
+ *     <DatePicker value={date} onChange={setDate} placeholder="날짜 선택" />
+ *   );
+ * }
  */
 export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
   (

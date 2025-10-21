@@ -14,6 +14,17 @@ const ToggleGroupContext = React.createContext<
   variant: "default",
 });
 
+/**
+ * @description
+ * `ToggleGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+  VariantProps<typeof toggleVariants>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ToggleGroup {...props} />
+ */
 function ToggleGroup({
   className,
   variant,
@@ -40,6 +51,17 @@ function ToggleGroup({
   );
 }
 
+/**
+ * @description
+ * `ToggleGroupItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+  VariantProps<typeof toggleVariants>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ToggleGroupItem {...props} />
+ */
 function ToggleGroupItem({
   className,
   children,

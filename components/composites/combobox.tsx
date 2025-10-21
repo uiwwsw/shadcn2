@@ -61,7 +61,25 @@ type ComboboxMultipleProps = CommonProps & MultipleProps;
 function Combobox(props: ComboboxSingleProps): React.JSX.Element;
 function Combobox(props: ComboboxMultipleProps): React.JSX.Element;
 /**
- * `Combobox` 컴포넌트는 단일/다중 선택을 모두 지원하는 검색형 선택 UI를 제공합니다.
+ * @description
+ * `Combobox` 컴포넌트는 검색 가능한 팝오버 리스트를 통해 단일 혹은 다중 값을 선택할 수 있는 UI를 제공합니다.
+ * 옵션 목록 필터링, 선택 토글, 선택 제한 등을 포함하며 제어형과 비제어형 사용 모두 지원합니다.
+ *
+ * @param {ComboboxProps} props - 옵션 목록, 선택 모드, 선택 제한 등을 정의하는 속성입니다.
+ * @returns {JSX.Element} 검색 입력과 옵션 리스트가 포함된 콤보박스 UI를 반환합니다.
+ *
+ * @example
+ * function Example() {
+ *   return (
+ *     <Combobox
+ *       options={[
+ *         { label: "Apple", value: "apple" },
+ *         { label: "Banana", value: "banana" },
+ *       ]}
+ *       onSelect={(value) => console.log(value)}
+ *     />
+ *   );
+ * }
  */
 function Combobox(props: ComboboxProps) {
   const {

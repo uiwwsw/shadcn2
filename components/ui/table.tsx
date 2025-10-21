@@ -4,6 +4,13 @@ import * as React from "react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Table` 컴포넌트는 반응형 래퍼와 함께 HTML 테이블을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"table">} props - 표 콘텐츠와 속성을 정의하는 table props입니다.
+ * @returns {JSX.Element} 스크롤 가능한 테이블 래퍼와 테이블 요소를 반환합니다.
+ */
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -19,6 +26,13 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   );
 }
 
+/**
+ * @description
+ * `TableHeader` 컴포넌트는 테이블 헤더 영역을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"thead">} props - 헤더 행을 정의하는 thead props입니다.
+ * @returns {JSX.Element} 테이블 헤더 섹션을 반환합니다.
+ */
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -29,6 +43,13 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   );
 }
 
+/**
+ * @description
+ * `TableBody` 컴포넌트는 테이블 본문 영역을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"tbody">} props - 데이터 행을 정의하는 tbody props입니다.
+ * @returns {JSX.Element} 테이블 본문 섹션을 반환합니다.
+ */
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
@@ -39,6 +60,13 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   );
 }
 
+/**
+ * @description
+ * `TableFooter` 컴포넌트는 테이블 하단 요약 영역을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"tfoot">} props - 푸터 행을 정의하는 tfoot props입니다.
+ * @returns {JSX.Element} 테이블 푸터 섹션을 반환합니다.
+ */
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -52,6 +80,13 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
+/**
+ * @description
+ * `TableRow` 컴포넌트는 호버 효과와 선택 상태 스타일이 포함된 테이블 행을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"tr">} props - 행 내용을 정의하는 tr props입니다.
+ * @returns {JSX.Element} 스타일이 적용된 테이블 행을 반환합니다.
+ */
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -65,6 +100,13 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
+/**
+ * @description
+ * `TableHead` 컴포넌트는 정렬된 헤더 셀을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"th">} props - 헤더 셀 내용을 정의하는 th props입니다.
+ * @returns {JSX.Element} 스타일이 적용된 헤더 셀을 반환합니다.
+ */
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -78,6 +120,13 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   );
 }
 
+/**
+ * @description
+ * `TableCell` 컴포넌트는 본문 셀을 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"td">} props - 셀 내용을 정의하는 td props입니다.
+ * @returns {JSX.Element} 테이블 본문 셀을 반환합니다.
+ */
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -91,6 +140,13 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   );
 }
 
+/**
+ * @description
+ * `TableCaption` 컴포넌트는 표 하단의 설명 문구를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"caption">} props - 캡션 텍스트와 속성을 정의하는 caption props입니다.
+ * @returns {JSX.Element} 테이블 설명을 반환합니다.
+ */
 function TableCaption({
   className,
   ...props

@@ -6,12 +6,32 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `ContextMenu` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenu {...props} />
+ */
 function ContextMenu({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
 }
 
+/**
+ * @description
+ * `ContextMenuTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuTrigger {...props} />
+ */
 function ContextMenuTrigger({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
@@ -20,6 +40,16 @@ function ContextMenuTrigger({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Group>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuGroup {...props} />
+ */
 function ContextMenuGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
@@ -28,6 +58,16 @@ function ContextMenuGroup({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuPortal` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Portal>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuPortal {...props} />
+ */
 function ContextMenuPortal({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Portal>) {
@@ -36,12 +76,32 @@ function ContextMenuPortal({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuSub` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Sub>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuSub {...props} />
+ */
 function ContextMenuSub({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />;
 }
 
+/**
+ * @description
+ * `ContextMenuRadioGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuRadioGroup {...props} />
+ */
 function ContextMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
@@ -53,6 +113,18 @@ function ContextMenuRadioGroup({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuSubTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> & {
+  inset?: boolean;
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuSubTrigger {...props} />
+ */
 function ContextMenuSubTrigger({
   className,
   inset,
@@ -77,6 +149,16 @@ function ContextMenuSubTrigger({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuSubContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.SubContent>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuSubContent {...props} />
+ */
 function ContextMenuSubContent({
   className,
   ...props
@@ -93,6 +175,16 @@ function ContextMenuSubContent({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuContent {...props} />
+ */
 function ContextMenuContent({
   className,
   ...props
@@ -111,6 +203,19 @@ function ContextMenuContent({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Item> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuItem {...props} />
+ */
 function ContextMenuItem({
   className,
   inset,
@@ -134,6 +239,16 @@ function ContextMenuItem({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuCheckboxItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuCheckboxItem {...props} />
+ */
 function ContextMenuCheckboxItem({
   className,
   children,
@@ -160,6 +275,16 @@ function ContextMenuCheckboxItem({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuRadioItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuRadioItem {...props} />
+ */
 function ContextMenuRadioItem({
   className,
   children,
@@ -184,6 +309,18 @@ function ContextMenuRadioItem({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuLabel` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Label> & {
+  inset?: boolean;
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuLabel {...props} />
+ */
 function ContextMenuLabel({
   className,
   inset,
@@ -204,6 +341,16 @@ function ContextMenuLabel({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuSeparator` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof ContextMenuPrimitive.Separator>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuSeparator {...props} />
+ */
 function ContextMenuSeparator({
   className,
   ...props
@@ -217,6 +364,16 @@ function ContextMenuSeparator({
   );
 }
 
+/**
+ * @description
+ * `ContextMenuShortcut` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"span">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <ContextMenuShortcut {...props} />
+ */
 function ContextMenuShortcut({
   className,
   ...props
