@@ -14,6 +14,18 @@ import { Button, buttonVariants } from "@/components/ui/button";
 /**
  * `Calendar` 컴포넌트는 `react-day-picker`를 래핑하여 한국어 환경에 맞춘 내비게이션과 스타일을 제공하는 날짜 선택기입니다.
  */
+/**
+ * @description
+ * `Calendar` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DayPicker> & {
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"];
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Calendar {...props} />
+ */
 function Calendar({
   className,
   classNames,
@@ -175,6 +187,16 @@ function Calendar({
   );
 }
 
+/**
+ * @description
+ * `CalendarDayButton` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DayButton>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <CalendarDayButton {...props} />
+ */
 function CalendarDayButton({
   className,
   day,

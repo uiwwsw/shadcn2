@@ -8,7 +8,17 @@ import { cn } from "@/lib";
 import { Button } from "@/src";
 
 /**
+ * @description
  * `Dialog` 컴포넌트는 모달 대화 상자의 루트를 제어하며 열림 상태와 동작을 제공합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Root>} props - 다이얼로그 열림 제어 및 이벤트 핸들러를 포함한 속성입니다.
+ * @returns {JSX.Element} 모달 상태를 관리하는 다이얼로그 루트를 반환합니다.
+ *
+ * @example
+ * <Dialog open={open} onOpenChange={setOpen}>
+ *   <DialogTrigger>열기</DialogTrigger>
+ *   <DialogContent>내용</DialogContent>
+ * </Dialog>
  */
 function Dialog({
   ...props
@@ -17,7 +27,16 @@ function Dialog({
 }
 
 /**
+ * @description
  * `DialogTrigger` 컴포넌트는 다이얼로그를 열기 위한 트리거 요소를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Trigger>} props - 트리거를 구성하는 속성입니다.
+ * @returns {JSX.Element} 다이얼로그를 여는 버튼 또는 슬롯을 반환합니다.
+ *
+ * @example
+ * <DialogTrigger asChild>
+ *   <Button>열기</Button>
+ * </DialogTrigger>
  */
 function DialogTrigger({
   children,
@@ -39,7 +58,11 @@ function DialogTrigger({
 }
 
 /**
+ * @description
  * `DialogPortal` 컴포넌트는 다이얼로그 콘텐츠를 포털로 렌더링해 DOM 트리 외부에 배치합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Portal>} props - 포털 렌더링을 제어하는 속성입니다.
+ * @returns {JSX.Element} 포털 컨테이너를 반환합니다.
  */
 function DialogPortal({
   ...props
@@ -48,7 +71,14 @@ function DialogPortal({
 }
 
 /**
+ * @description
  * `DialogClose` 컴포넌트는 다이얼로그를 닫을 수 있는 버튼 또는 래퍼 역할을 수행합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Close>} props - 닫기 동작을 제어하는 속성입니다.
+ * @returns {JSX.Element} 다이얼로그 닫기 요소를 반환합니다.
+ *
+ * @example
+ * <DialogClose>닫기</DialogClose>
  */
 function DialogClose({
   children,
@@ -70,7 +100,11 @@ function DialogClose({
 }
 
 /**
+ * @description
  * `DialogOverlay` 컴포넌트는 다이얼로그 배경을 어둡게 처리하여 포커스를 강조합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Overlay>} props - 오버레이 스타일을 제어하는 속성입니다.
+ * @returns {JSX.Element} 다이얼로그 배경 오버레이를 반환합니다.
  */
 function DialogOverlay({
   className,
@@ -89,7 +123,18 @@ function DialogOverlay({
 }
 
 /**
+ * @description
  * `DialogContent` 컴포넌트는 다이얼로그 내부 구조와 닫기 버튼 표시를 담당합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean; }} props - 콘텐츠 스타일과 닫기 버튼 표시 여부를 제어하는 속성입니다.
+ * @returns {JSX.Element} 다이얼로그 본문을 렌더링하는 콘텐츠 요소를 반환합니다.
+ *
+ * @example
+ * <DialogContent>
+ *   <DialogHeader>
+ *     <DialogTitle>제목</DialogTitle>
+ *   </DialogHeader>
+ * </DialogContent>
  */
 function DialogContent({
   className,
@@ -126,7 +171,11 @@ function DialogContent({
 }
 
 /**
+ * @description
  * `DialogHeader` 컴포넌트는 다이얼로그 상단 영역을 구성하여 제목과 부가 설명을 정렬합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 헤더 영역의 속성을 정의하는 div props입니다.
+ * @returns {JSX.Element} 다이얼로그 헤더 래퍼를 반환합니다.
  */
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -139,7 +188,11 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
+ * @description
  * `DialogFooter` 컴포넌트는 다이얼로그 하단 액션 영역을 정렬합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 푸터 영역의 속성을 정의하는 div props입니다.
+ * @returns {JSX.Element} 액션 버튼을 정렬하는 푸터 래퍼를 반환합니다.
  */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -155,7 +208,11 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
+ * @description
  * `DialogTitle` 컴포넌트는 다이얼로그 제목을 의미론적으로 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Title>} props - 제목 텍스트와 속성을 정의하는 props입니다.
+ * @returns {JSX.Element} 다이얼로그 제목 요소를 반환합니다.
  */
 function DialogTitle({
   className,
@@ -171,7 +228,11 @@ function DialogTitle({
 }
 
 /**
+ * @description
  * `DialogDescription` 컴포넌트는 다이얼로그 설명 텍스트를 표시합니다.
+ *
+ * @param {React.ComponentProps<typeof DialogPrimitive.Description>} props - 설명 텍스트와 속성을 정의하는 props입니다.
+ * @returns {JSX.Element} 다이얼로그 설명 요소를 반환합니다.
  */
 function DialogDescription({
   className,

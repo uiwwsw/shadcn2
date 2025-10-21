@@ -5,18 +5,48 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Popover` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PopoverPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Popover {...props} />
+ */
 function Popover({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
+/**
+ * @description
+ * `PopoverTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PopoverPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PopoverTrigger {...props} />
+ */
 function PopoverTrigger({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
+/**
+ * @description
+ * `PopoverContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PopoverPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PopoverContent {...props} />
+ */
 function PopoverContent({
   className,
   align = "center",
@@ -39,6 +69,16 @@ function PopoverContent({
   );
 }
 
+/**
+ * @description
+ * `PopoverAnchor` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof PopoverPrimitive.Anchor>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <PopoverAnchor {...props} />
+ */
 function PopoverAnchor({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {

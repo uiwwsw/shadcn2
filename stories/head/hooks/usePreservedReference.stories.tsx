@@ -236,9 +236,12 @@ const meta: Meta<typeof Demo> = {
     },
   },
   argTypes: {
-    a: { control: { type: "number" }, description: "Box.a" },
-    b: { control: { type: "number" }, description: "Box.b (undefined면 제외)" },
-    useCustomEqual: { control: "boolean", description: "true면 a만 비교" },
+    a: { control: { type: "number" }, description: "박스 첫 번째 값" },
+    b: {
+      control: { type: "number" },
+      description: "박스 두 번째 값(정의되지 않으면 비교에서 제외)",
+    },
+    useCustomEqual: { control: "boolean", description: "참이면 첫 번째 값만 비교" },
   },
 };
 export default meta;

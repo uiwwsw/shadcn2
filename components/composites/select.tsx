@@ -51,7 +51,27 @@ export type Select2Props = {
 };
 
 /**
- * `Select` 컴포넌트는 옵션 목록에서 단일 값을 선택하는 표준 드롭다운 UI를 제공합니다.
+ * @description
+ * `Select` 컴포넌트는 Radix 기반의 드롭다운으로, 옵션 배열을 받아 단일 값을 선택하도록 돕는 제어형/비제어형 셀렉터입니다.
+ * 사이즈, 포지션, 비활성화 상태 등을 간단한 props로 제어할 수 있습니다.
+ *
+ * @param {Select2Props} props - 옵션 리스트와 제어 옵션 등을 포함한 속성 객체입니다.
+ * @returns {JSX.Element} 트리거 버튼과 옵션 리스트가 포함된 셀렉트 UI를 반환합니다.
+ *
+ * @example
+ * function Example() {
+ *   const [value, setValue] = React.useState("js");
+ *   return (
+ *     <Select
+ *       options={[
+ *         { label: "JavaScript", value: "js" },
+ *         { label: "TypeScript", value: "ts" },
+ *       ]}
+ *       value={value}
+ *       onChange={setValue}
+ *     />
+ *   );
+ * }
  */
 export function Select({
   options,

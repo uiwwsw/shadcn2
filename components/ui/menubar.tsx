@@ -6,6 +6,16 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Menubar` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Menubar {...props} />
+ */
 function Menubar({
   className,
   ...props
@@ -22,24 +32,64 @@ function Menubar({
   );
 }
 
+/**
+ * @description
+ * `MenubarMenu` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Menu>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarMenu {...props} />
+ */
 function MenubarMenu({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />;
 }
 
+/**
+ * @description
+ * `MenubarGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Group>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarGroup {...props} />
+ */
 function MenubarGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Group>) {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />;
 }
 
+/**
+ * @description
+ * `MenubarPortal` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Portal>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarPortal {...props} />
+ */
 function MenubarPortal({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Portal>) {
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />;
 }
 
+/**
+ * @description
+ * `MenubarRadioGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.RadioGroup>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarRadioGroup {...props} />
+ */
 function MenubarRadioGroup({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>) {
@@ -48,6 +98,16 @@ function MenubarRadioGroup({
   );
 }
 
+/**
+ * @description
+ * `MenubarTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarTrigger {...props} />
+ */
 function MenubarTrigger({
   className,
   ...props
@@ -64,6 +124,16 @@ function MenubarTrigger({
   );
 }
 
+/**
+ * @description
+ * `MenubarContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarContent {...props} />
+ */
 function MenubarContent({
   className,
   align = "start",
@@ -88,6 +158,19 @@ function MenubarContent({
   );
 }
 
+/**
+ * @description
+ * `MenubarItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Item> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarItem {...props} />
+ */
 function MenubarItem({
   className,
   inset,
@@ -111,6 +194,16 @@ function MenubarItem({
   );
 }
 
+/**
+ * @description
+ * `MenubarCheckboxItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarCheckboxItem {...props} />
+ */
 function MenubarCheckboxItem({
   className,
   children,
@@ -137,6 +230,16 @@ function MenubarCheckboxItem({
   );
 }
 
+/**
+ * @description
+ * `MenubarRadioItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.RadioItem>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarRadioItem {...props} />
+ */
 function MenubarRadioItem({
   className,
   children,
@@ -161,6 +264,18 @@ function MenubarRadioItem({
   );
 }
 
+/**
+ * @description
+ * `MenubarLabel` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Label> & {
+  inset?: boolean;
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarLabel {...props} />
+ */
 function MenubarLabel({
   className,
   inset,
@@ -181,6 +296,16 @@ function MenubarLabel({
   );
 }
 
+/**
+ * @description
+ * `MenubarSeparator` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Separator>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarSeparator {...props} />
+ */
 function MenubarSeparator({
   className,
   ...props
@@ -194,6 +319,16 @@ function MenubarSeparator({
   );
 }
 
+/**
+ * @description
+ * `MenubarShortcut` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"span">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarShortcut {...props} />
+ */
 function MenubarShortcut({
   className,
   ...props
@@ -210,12 +345,34 @@ function MenubarShortcut({
   );
 }
 
+/**
+ * @description
+ * `MenubarSub` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.Sub>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarSub {...props} />
+ */
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Sub>) {
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />;
 }
 
+/**
+ * @description
+ * `MenubarSubTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & {
+  inset?: boolean;
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarSubTrigger {...props} />
+ */
 function MenubarSubTrigger({
   className,
   inset,
@@ -240,6 +397,16 @@ function MenubarSubTrigger({
   );
 }
 
+/**
+ * @description
+ * `MenubarSubContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof MenubarPrimitive.SubContent>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <MenubarSubContent {...props} />
+ */
 function MenubarSubContent({
   className,
   ...props

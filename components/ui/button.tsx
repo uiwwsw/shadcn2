@@ -42,7 +42,22 @@ const buttonVariants = cva(
 );
 
 /**
- * `Button` 컴포넌트는 다양한 변형과 크기를 지원하며 로딩 상태에 따른 접근성 속성을 자동으로 처리합니다.
+ * @description
+ * `Button` 컴포넌트는 다양한 변형과 크기를 지원하며 클릭 시 리플과 로딩 상태를 함께 처리하는 기본 액션 트리거입니다.
+ * 버튼이 로딩 중일 때는 `aria-busy`와 `aria-disabled`를 자동으로 지정해 접근성을 보장합니다.
+ *
+ * @param {React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & {
+ *   asChild?: boolean;
+ *   isLoading?: boolean;
+ * }} props - 버튼 렌더링에 필요한 속성 모음입니다. `variant`와 `size`로 스타일을, `isLoading`으로 로딩 UI를 제어합니다.
+ * @returns {JSX.Element} 지정된 변형과 상태를 반영한 버튼 요소를 반환합니다.
+ *
+ * @example
+ * function Example() {
+ *   return (
+ *     <Button variant="default" onClick={() => console.log("clicked")}>확인</Button>
+ *   );
+ * }
  */
 function Button({
   className,

@@ -174,14 +174,15 @@ export type InputProps = Omit<
   };
 
 /**
- * Input — 타입별 UX 보강:
- * - number: 숫자만(소수점 1개), inputMode=decimal
- * - currency: 천단위 구분 표시, 내부 값은 number로 onValueChange 전달
- * - tel: 한국형 하이픈 자동 포맷, onValueChange엔 하이픈 제거 숫자 전달
- * - text/password: 기존 그대로
- */
-/**
- * `Input` 컴포넌트는 다양한 변형과 크기, 통화/숫자 포맷팅 옵션을 포함한 텍스트 입력 필드를 제공합니다.
+ * @description
+ * `Input` 컴포넌트는 텍스트, 숫자, 통화, 전화번호 입력 등 다양한 UX 보강 기능을 포함한 입력 필드를 제공합니다.
+ * 타입에 따라 자동 포맷팅과 값 변환을 처리하며, `onValueChange`로 정규화된 값을 전달합니다.
+ *
+ * @param {InputProps} props - 입력 필드 유형, 변형, 값 제어, 포맷 옵션 등을 포함한 속성입니다.
+ * @returns {JSX.Element} 스타일과 포맷이 적용된 입력 필드를 반환합니다.
+ *
+ * @example
+ * <Input type="currency" onValueChange={(value) => console.log(value)} />
  */
 function Input({
   className,

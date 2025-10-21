@@ -6,24 +6,66 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Select` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Select {...props} />
+ */
 function Select({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
 }
 
+/**
+ * @description
+ * `SelectGroup` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Group>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectGroup {...props} />
+ */
 function SelectGroup({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
+/**
+ * @description
+ * `SelectValue` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Value>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectValue {...props} />
+ */
 function SelectValue({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
 }
 
+/**
+ * @description
+ * `SelectTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  size?: "sm" | "default";
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectTrigger {...props} />
+ */
 function SelectTrigger({
   className,
   size = "default",
@@ -50,6 +92,16 @@ function SelectTrigger({
   );
 }
 
+/**
+ * @description
+ * `SelectContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectContent {...props} />
+ */
 function SelectContent({
   className,
   children,
@@ -85,6 +137,16 @@ function SelectContent({
   );
 }
 
+/**
+ * @description
+ * `SelectLabel` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Label>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectLabel {...props} />
+ */
 function SelectLabel({
   className,
   ...props
@@ -98,6 +160,16 @@ function SelectLabel({
   );
 }
 
+/**
+ * @description
+ * `SelectItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Item>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectItem {...props} />
+ */
 function SelectItem({
   className,
   children,
@@ -122,6 +194,16 @@ function SelectItem({
   );
 }
 
+/**
+ * @description
+ * `SelectSeparator` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.Separator>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectSeparator {...props} />
+ */
 function SelectSeparator({
   className,
   ...props
@@ -135,6 +217,16 @@ function SelectSeparator({
   );
 }
 
+/**
+ * @description
+ * `SelectScrollUpButton` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectScrollUpButton {...props} />
+ */
 function SelectScrollUpButton({
   className,
   ...props
@@ -153,6 +245,16 @@ function SelectScrollUpButton({
   );
 }
 
+/**
+ * @description
+ * `SelectScrollDownButton` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <SelectScrollDownButton {...props} />
+ */
 function SelectScrollDownButton({
   className,
   ...props

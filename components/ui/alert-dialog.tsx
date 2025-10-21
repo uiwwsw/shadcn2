@@ -6,12 +6,32 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 import { cn } from "@/lib";
 import { buttonVariants } from "@/components/ui/button";
 
+/**
+ * @description
+ * `AlertDialog` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialog {...props} />
+ */
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
+/**
+ * @description
+ * `AlertDialogTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogTrigger {...props} />
+ */
 function AlertDialogTrigger({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -20,6 +40,16 @@ function AlertDialogTrigger({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogPortal` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Portal>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogPortal {...props} />
+ */
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
@@ -28,6 +58,16 @@ function AlertDialogPortal({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogOverlay` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Overlay>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogOverlay {...props} />
+ */
 function AlertDialogOverlay({
   className,
   ...props
@@ -44,6 +84,16 @@ function AlertDialogOverlay({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogContent {...props} />
+ */
 function AlertDialogContent({
   className,
   ...props
@@ -63,6 +113,16 @@ function AlertDialogContent({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogHeader` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogHeader {...props} />
+ */
 function AlertDialogHeader({
   className,
   ...props
@@ -76,6 +136,16 @@ function AlertDialogHeader({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogFooter` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<"div">} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogFooter {...props} />
+ */
 function AlertDialogFooter({
   className,
   ...props
@@ -92,6 +162,16 @@ function AlertDialogFooter({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogTitle` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Title>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogTitle {...props} />
+ */
 function AlertDialogTitle({
   className,
   ...props
@@ -105,6 +185,16 @@ function AlertDialogTitle({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogDescription` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Description>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogDescription {...props} />
+ */
 function AlertDialogDescription({
   className,
   ...props
@@ -118,6 +208,16 @@ function AlertDialogDescription({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogAction` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Action>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogAction {...props} />
+ */
 function AlertDialogAction({
   className,
   ...props
@@ -130,6 +230,16 @@ function AlertDialogAction({
   );
 }
 
+/**
+ * @description
+ * `AlertDialogCancel` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AlertDialogPrimitive.Cancel>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AlertDialogCancel {...props} />
+ */
 function AlertDialogCancel({
   className,
   ...props

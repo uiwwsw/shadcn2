@@ -12,12 +12,18 @@ import {
 } from "@/components/ui/pagination";
 
 /**
- * Compute the pagination range to render page items & ellipses.
+ * @description
+ * 총 페이지 수와 현재 페이지를 기반으로 페이지 버튼과 생략 기호를 순서대로 계산합니다.
+ * UI에서 필요한 페이지 번호 또는 "ellipsis" 토큰 배열을 반환해 렌더링 로직을 단순화합니다.
  *
- * @param totalPages - Total number of pages (>=1)
- * @param currentPage - 1-based index of the current page
- * @param siblingCount - How many page items to show on each side of the current page
- * @returns Array of page numbers and the string "ellipsis" to render
+ * @param {number} totalPages - 전체 페이지 수입니다. 최소 1 이상이어야 합니다.
+ * @param {number} currentPage - 1부터 시작하는 현재 페이지 위치입니다.
+ * @param {number} siblingCount - 현재 페이지 양옆에 표시할 페이지 수입니다.
+ * @returns {Array<number | "ellipsis">} 페이지 버튼 또는 생략 기호로 구성된 배열을 반환합니다.
+ *
+ * @example
+ * const range = getPaginationRange(10, 5, 1);
+ * // [1, "ellipsis", 4, 5, 6, "ellipsis", 10]
  */
 export function getPaginationRange(
   totalPages: number,
@@ -86,7 +92,24 @@ export interface PaginatorProps {
 }
 
 /**
+ * @description
  * `Paginator` 컴포넌트는 총 페이지 수와 현재 페이지를 기반으로 페이지 네비게이션을 제어형으로 렌더링합니다.
+ * `onPageChange`를 통해 부모 컴포넌트에서 상태를 제어하면서 접근성 있는 페이지 이동 UI를 제공합니다.
+ *
+ * @param {PaginatorProps} props - 페이지 범위, 현재 페이지, 링크 생성기 등의 동작을 제어하는 속성입니다.
+ * @returns {JSX.Element} 페이지 버튼과 이전/다음 버튼을 포함한 페이지네이션 영역을 반환합니다.
+ *
+ * @example
+ * function Example() {
+ *   const [page, setPage] = useState(1);
+ *   return (
+ *     <Paginator
+ *       totalPages={12}
+ *       currentPage={page}
+ *       onPageChange={(next) => setPage(next)}
+ *     />
+ *   );
+ * }
  */
 const Paginator: React.FC<PaginatorProps> = ({
   totalPages,

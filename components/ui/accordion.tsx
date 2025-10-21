@@ -6,12 +6,32 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `Accordion` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Root>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <Accordion {...props} />
+ */
 function Accordion({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
+/**
+ * @description
+ * `AccordionItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Item>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AccordionItem {...props} />
+ */
 function AccordionItem({
   className,
   ...props
@@ -25,6 +45,16 @@ function AccordionItem({
   );
 }
 
+/**
+ * @description
+ * `AccordionTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AccordionTrigger {...props} />
+ */
 function AccordionTrigger({
   className,
   children,
@@ -47,6 +77,16 @@ function AccordionTrigger({
   );
 }
 
+/**
+ * @description
+ * `AccordionContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <AccordionContent {...props} />
+ */
 function AccordionContent({
   className,
   children,

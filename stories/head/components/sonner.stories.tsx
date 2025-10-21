@@ -36,7 +36,7 @@ const meta = {
     },
     duration: {
       control: { type: "number", min: 500, max: 20000, step: 100 },
-      description: "토스트 기본 지속시간(ms)",
+      description: "토스트 기본 지속시간(밀리초)",
       defaultValue: 3000,
     },
     richColors: {
@@ -57,7 +57,7 @@ const meta = {
     // 테마 토글: html.dark 클래스 제어
     dark: {
       control: "boolean",
-      description: "Dark theme(html.dark) 토글",
+      description: "다크 모드 토글",
       defaultValue: false,
     },
   },
@@ -137,8 +137,8 @@ export const Basic: Story = {
 
       <Button
         onClick={() =>
-          toast.success("Saved successfully", {
-            description: "Your changes have been saved.",
+          toast.success("저장 완료", {
+            description: "변경 사항이 저장되었습니다.",
           })
         }
       >
@@ -147,11 +147,11 @@ export const Basic: Story = {
 
       <Button
         onClick={() =>
-          toast.error("Something went wrong", {
-            description: "Please try again.",
+          toast.error("문제가 발생했습니다", {
+            description: "다시 시도해주세요.",
             action: {
-              label: "Retry",
-              onClick: () => toast("Retrying…"),
+              label: "다시 시도",
+              onClick: () => toast("다시 시도 중…"),
             },
           })
         }
@@ -161,8 +161,8 @@ export const Basic: Story = {
 
       <Button
         onClick={() =>
-          toast.info("Heads up!", {
-            description: "This is an info toast.",
+          toast.info("알림", {
+            description: "정보 토스트 메시지입니다.",
           })
         }
       >
@@ -171,8 +171,8 @@ export const Basic: Story = {
 
       <Button
         onClick={() =>
-          toast.warning("Be careful", {
-            description: "This is a warning toast.",
+          toast.warning("주의", {
+            description: "경고용 토스트 메시지입니다.",
           })
         }
       >
@@ -195,7 +195,7 @@ export const WithPromise: Story = {
   render: () => {
     const fakeRequest = () =>
       new Promise<string>((resolve) =>
-        setTimeout(() => resolve("All done!"), 1500)
+        setTimeout(() => resolve("모두 완료되었습니다!"), 1500)
       );
 
     return (
@@ -253,14 +253,14 @@ export const RichContent: Story = {
         onClick={() =>
           toast(
             <div style={{ display: "grid", gap: 4 }}>
-              <strong style={{ fontWeight: 600 }}>New message</strong>
-              <span>You have 1 unread message.</span>
+              <strong style={{ fontWeight: 600 }}>새 메시지</strong>
+              <span>읽지 않은 메시지가 1개 있습니다.</span>
             </div>,
             {
-              description: "Click to open inbox",
+              description: "인박스를 열려면 클릭하세요.",
               action: {
-                label: "Open",
-                onClick: () => toast("Opening inbox…"),
+                label: "열기",
+                onClick: () => toast("인박스를 여는 중…"),
               },
             }
           )
@@ -284,9 +284,9 @@ export const DarkMode: Story = {
   },
   render: () => (
     <div style={{ display: "grid", gap: 12 }}>
-      <Button onClick={() => toast("Dark theme toast")}>Show toast</Button>
+      <Button onClick={() => toast("다크 테마 토스트")}>토스트 표시</Button>
       <p style={{ opacity: 0.7, fontSize: 12 }}>
-        Toggle the <code>dark</code> control to switch theme.
+        <code>dark</code> 컨트롤을 토글해 테마를 전환해보세요.
       </p>
     </div>
   ),

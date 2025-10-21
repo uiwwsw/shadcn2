@@ -5,6 +5,18 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib";
 
+/**
+ * @description
+ * `NavigationMenu` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  viewport?: boolean;
+}} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenu {...props} />
+ */
 function NavigationMenu({
   className,
   children,
@@ -29,6 +41,16 @@ function NavigationMenu({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuList` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.List>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuList {...props} />
+ */
 function NavigationMenuList({
   className,
   ...props
@@ -45,6 +67,16 @@ function NavigationMenuList({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuItem` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Item>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuItem {...props} />
+ */
 function NavigationMenuItem({
   className,
   ...props
@@ -62,6 +94,16 @@ const navigationMenuTriggerStyle = cva(
   "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1"
 );
 
+/**
+ * @description
+ * `NavigationMenuTrigger` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuTrigger {...props} />
+ */
 function NavigationMenuTrigger({
   className,
   children,
@@ -82,6 +124,16 @@ function NavigationMenuTrigger({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuContent` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Content>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuContent {...props} />
+ */
 function NavigationMenuContent({
   className,
   ...props
@@ -99,6 +151,16 @@ function NavigationMenuContent({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuViewport` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuViewport {...props} />
+ */
 function NavigationMenuViewport({
   className,
   ...props
@@ -121,6 +183,16 @@ function NavigationMenuViewport({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuLink` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Link>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuLink {...props} />
+ */
 function NavigationMenuLink({
   className,
   ...props
@@ -137,6 +209,16 @@ function NavigationMenuLink({
   );
 }
 
+/**
+ * @description
+ * `NavigationMenuIndicator` 컴포넌트는 전달된 props를 기반으로 UI를 렌더링합니다.
+ *
+ * @param {React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>} props - 컴포넌트를 구성하는 속성입니다.
+ * @returns {JSX.Element} 렌더링된 UI 요소를 반환합니다.
+ *
+ * @example
+ * <NavigationMenuIndicator {...props} />
+ */
 function NavigationMenuIndicator({
   className,
   ...props
