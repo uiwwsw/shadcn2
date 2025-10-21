@@ -1,11 +1,16 @@
 {
   "version": 2,
+  "framework": "storybook",
+  "installCommand": "npm install",
   "buildCommand": "npm run vercel-build-storybook",
   "outputDirectory": "storybook-static",
   "builds": [
     {
-      "src": "storybook-static/**",
-      "use": "@vercel/static"
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "storybook-static"
+      }
     }
   ]
 }
