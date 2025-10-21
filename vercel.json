@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "bun run vercel-build-storybook",
+  "buildCommand": "npm run vercel-build-storybook",
   "outputDirectory": "storybook-static",
   "builds": [
     {

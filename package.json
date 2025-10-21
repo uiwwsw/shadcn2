@@ -21,19 +21,19 @@
     "**/*.css"
   ],
   "scripts": {
-    "bundle:css": "bunx --bun @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --minify",
-    "postbuild": "bun run bundle:css",
-    "build": "tsdown",
+    "bundle:css": "npx @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --minify",
+    "postbuild": "npm run bundle:css",
+    "build": "npx tsdown",
     "snapshot": "node ./scripts/snapshot-head.mjs",
-    "storybook:globals": "bunx --bun @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --watch",
-    "storybook:tailwind": "bunx --bun @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --watch",
+    "storybook:globals": "npx @tailwindcss/cli -c tailwind.config.cjs -i src/styles/globals.css -o dist/globals.css --watch",
+    "storybook:tailwind": "npx @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --watch",
     "storybook": "cross-env SB_MODE=dev storybook dev -p 6006",
-    "sb:dev": "concurrently --kill-others-on-fail --raw -n GLOBALS,TAILWIND,SB -c auto \"bun run storybook:globals\" \"bun run storybook:tailwind\" \"bun run storybook\"",
-    "prebuild-storybook": "bunx --bun @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --minify",
+    "sb:dev": "concurrently --kill-others-on-fail --raw -n GLOBALS,TAILWIND,SB -c auto \"npm run storybook:globals\" \"npm run storybook:tailwind\" \"npm run storybook\"",
+    "prebuild-storybook": "npx @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --minify",
     "build-storybook": "cross-env SB_MODE=prod storybook build",
-    "vercel-build-storybook": "bun run prebuild-storybook && storybook build",
+    "vercel-build-storybook": "npm run prebuild-storybook && npx storybook build",
     "smoke": "node ./scripts/smoke.mjs",
-    "prepublishOnly": "bun run build && bun run bundle:css && bun run smoke"
+    "prepublishOnly": "npm run build && npm run bundle:css && npm run smoke"
   },
   "repository": {
     "type": "git",
