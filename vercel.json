@@ -3,13 +3,13 @@
   "framework": "storybook",
   "installCommand": "npm install",
   "buildCommand": "npm run vercel-build-storybook",
-  "outputDirectory": "storybook-static",
+  "outputDirectory": "dist",
   "builds": [
     {
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "storybook-static"
+        "distDir": "dist"
       }
     }
   ],
