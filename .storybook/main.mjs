@@ -1,6 +1,9 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
 
 const isProd =
   process.env.SB_MODE === "prod" || process.env.NODE_ENV === "production";
