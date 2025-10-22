@@ -162,6 +162,14 @@ jobs:
             echo "always-auth=true";
           } > "$HOME/.npmrc"
 
+      - name: Verify npm authentication
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm whoami >/tmp/npm-whoami.txt
+          echo "Authenticated to npm as: $(cat /tmp/npm-whoami.txt)"
+
       - name: Verify dist contents
         run: |
           set -euo pipefail
