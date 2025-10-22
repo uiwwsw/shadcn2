@@ -11,10 +11,19 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./globals.css": "./dist/globals.css"
+    "./globals.css": "./dist/globals.css",
+    "./tailwind.config": {
+      "types": "./tailwind.config.d.ts",
+      "import": "./tailwind.config.cjs",
+      "require": "./tailwind.config.cjs",
+      "default": "./tailwind.config.cjs"
+    }
   },
   "files": [
-    "dist"
+    "dist",
+    "tailwind.config.cjs",
+    "tailwind.config.d.ts",
+    "tailwind.base.cjs"
   ],
   "sideEffects": [
     "./dist/globals.css",
