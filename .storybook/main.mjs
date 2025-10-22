@@ -3,7 +3,14 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const require = createRequire(import.meta.url);
+// Storybook sometimes evaluates this file through loaders that transpile the
+// module to CommonJS before execution. In that scenario, the generated output
+// expects a global `require` to exist even though `.mjs` files normally don't
+// expose one. We proactively install a compatible shim so the evaluation does
+// not crash with "require is not defined" errors.
+if (typeof globalThis.require !== "function") {
+  globalThis.require = createRequire(import.meta.url);
+}
 
 const isProd =
   process.env.SB_MODE === "prod" || process.env.NODE_ENV === "production";
