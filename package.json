@@ -21,6 +21,10 @@
   },
   "files": [
     "dist",
+    "components",
+    "hooks",
+    "lib",
+    "src",
     "tailwind.config.cjs",
     "tailwind.config.d.ts",
     "tailwind.base.cjs"
