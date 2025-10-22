@@ -1,24 +1,13 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-// Storybook sometimes evaluates this file through loaders that transpile the
-// module to CommonJS before execution. In that scenario, the generated output
-// expects a global `require` to exist even though `.mjs` files normally don't
-// expose one. We proactively install a compatible shim so the evaluation does
-// not crash with "require is not defined" errors.
-if (typeof globalThis.require !== "function") {
-  globalThis.require = createRequire(import.meta.url);
-}
+const { existsSync, readdirSync, statSync } = require("node:fs");
+const { dirname, join, resolve } = require("node:path");
 
 const isProd =
   process.env.SB_MODE === "prod" || process.env.NODE_ENV === "production";
 
 const EXT = "{mdx,js,jsx,mjs,ts,tsx}";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const storiesDir = resolve(__dirname, "../stories");
+const __dirnameResolved = dirname(__filename);
+const storiesDir = resolve(__dirnameResolved, "../stories");
 
 const hasVersionedStories = (() => {
   if (!existsSync(storiesDir)) {
@@ -41,8 +30,8 @@ const hasVersionedStories = (() => {
 
 // ✅ dev: stories 전체 / prod: v로 시작하는 폴더만 포함 (단, v 폴더가 없으면 전체 포함)
 const prodStories = hasVersionedStories
-  ? [`../stories/Changelog.mdx`, `../stories/v*/**/*.${EXT}`]
-  : [`../stories/Changelog.mdx`, `../stories/**/*.${EXT}`];
+  ? ["../stories/Changelog.mdx", `../stories/v*/**/*.${EXT}`]
+  : ["../stories/Changelog.mdx", `../stories/**/*.${EXT}`];
 
 const stories = isProd
   ? prodStories
@@ -53,7 +42,7 @@ if (isProd) {
   console.log("[storybook] Production stories glob:", stories);
 }
 
-export default {
+module.exports = {
   stories,
   staticDirs: ["../stories/assets"],
   framework: { name: "@storybook/react-vite", options: {} },
