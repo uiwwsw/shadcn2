@@ -10,5 +10,9 @@ export default defineConfig({
   treeshake: true,
   platform: "browser", // ✅ 브라우저 타깃 (node:module 같은 주입 방지)
   minify: false,
-  external: ["react", "react-dom", "react/jsx-runtime"],
+  external: (id) =>
+    id === "@emotion/is-prop-valid" ||
+    id.startsWith("react") ||
+    id.startsWith("motion") ||
+    id.startsWith("framer-motion"),
 });
