@@ -40,7 +40,6 @@
     "sb:dev": "concurrently --kill-others-on-fail --raw -n GLOBALS,TAILWIND,SB -c auto \"npm run storybook:globals\" \"npm run storybook:tailwind\" \"npm run storybook\"",
     "prebuild-storybook": "npx @tailwindcss/cli -c tailwind.config.storybook.cjs -i .storybook/tailwind.css -o .storybook/dist/tailwind.css --minify",
     "build-storybook": "cross-env SB_MODE=prod storybook build",
-    "vercel-build-storybook": "npm run prebuild-storybook && npx storybook build --output-dir dist",
     "smoke": "node ./scripts/smoke.mjs",
     "prepublishOnly": "npm run build && npm run bundle:css && npm run smoke"
   },
