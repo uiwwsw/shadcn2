@@ -55,10 +55,72 @@ export default {
   typescript: { reactDocgen: "react-docgen-typescript" },
   async viteFinal(config) {
     const { default: tsconfigPaths } = await import("vite-tsconfig-paths");
+
+    const stripNextDirectivesPlugin = {
+      name: "strip-next-directives",
+      enforce: "pre",
+      async transform(code, id) {
+        if (!/\.(?:[cm]?jsx?|tsx?)$/.test(id)) {
+          return null;
+        }
+
+        const directivesPattern = /^(\s*["']use (?:client|server)["'];?\s*)+/;
+        const match = directivesPattern.exec(code);
+
+        if (!match) {
+          return null;
+        }
+
+        const { default: MagicString } = await import("magic-string");
+        const ms = new MagicString(code);
+
+        const replacement = match[0].replace(
+          /(["'])use (?:client|server)\1;?/g,
+          "void 0;"
+        );
+
+        ms.overwrite(match.index, match.index + match[0].length, replacement);
+
+        return {
+          code: ms.toString(),
+          map: ms.generateMap({ hires: true }),
+        };
+      },
+    };
+
     config.plugins = [
+      stripNextDirectivesPlugin,
       ...(config.plugins ?? []),
       tsconfigPaths({ projects: ["tsconfig.json"] }),
     ];
+
+    config.build = {
+      ...config.build,
+      sourcemap: false,
+      rollupOptions: {
+        ...(config.build?.rollupOptions ?? {}),
+      },
+    };
+
+    const previousOnwarn = config.build.rollupOptions?.onwarn;
+
+    config.build.rollupOptions.onwarn = (warning, defaultHandler) => {
+      if (
+        warning.code === "MODULE_LEVEL_DIRECTIVE" &&
+        typeof warning.message === "string" &&
+        warning.message.includes('"use client"')
+      ) {
+        return;
+      }
+
+      if (previousOnwarn) {
+        previousOnwarn(warning, defaultHandler);
+        return;
+      }
+
+      defaultHandler(warning);
+    };
+
     return config;
   },
 };
