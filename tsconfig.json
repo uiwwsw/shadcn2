@@ -15,8 +15,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "shadcn2": ["./src/index.ts"],
-      "shadcn2/globals.css": ["./src/styles/globals.css"]
+      "shadcn2": ["./src/index.ts"]
     }
   },
   "include": [
