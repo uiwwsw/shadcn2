@@ -6,7 +6,7 @@
  */
 
 import type { Meta, StoryObj, StoryContext } from "@storybook/react";
-import { userEvent, within, expect } from "@storybook/test";
+import { userEvent, within } from "@storybook/testing-library";
 // 라이브러리 경로에 맞게 조정하세요
 import { Paginator, type PaginatorProps } from "shadcn2";
 import "shadcn2/globals.css";
@@ -121,6 +121,10 @@ export const ClickNextOnce: Story = {
     await userEvent.click(next);
     const activeAfter = await canvas.findByRole("link", { current: "page" });
     const afterNum = Number(activeAfter.textContent);
-    expect(afterNum).toBe(beforeNum + 1);
+    if (afterNum !== beforeNum + 1) {
+      throw new Error(
+        `expected active page to increase by 1 but got ${afterNum} (before: ${beforeNum})`,
+      );
+    }
   },
 };
