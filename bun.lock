@@ -50,7 +50,7 @@
       "devDependencies": {
         "@storybook/addon-docs": "^8.4.0",
         "@storybook/addon-links": "^8.4.0",
-        "@storybook/addon-styling-webpack": "^2.0.0",
+        "@storybook/addon-styling-webpack": "^1.0.0",
         "@storybook/blocks": "^8.4.0",
         "@storybook/react-vite": "^8.4.0",
         "@storybook/testing-library": "^0.2.2",
@@ -468,7 +468,7 @@
 
     "@storybook/addon-links": ["@storybook/addon-links@8.6.14", "", { "dependencies": { "@storybook/global": "^5.0.0", "ts-dedent": "^2.0.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta", "storybook": "^8.6.14" }, "optionalPeers": ["react"] }, "sha512-DRlXHIyZzOruAZkxmXfVgTF+4d6K27pFcH4cUsm3KT1AXuZbr23lb5iZHpUZoG6lmU85Sru4xCEgewSTXBIe1w=="],
 
-    "@storybook/addon-styling-webpack": ["@storybook/addon-styling-webpack@2.0.0", "", { "peerDependencies": { "storybook": "^9.0.0", "webpack": "^5.0.0" } }, "sha512-N8jWhWnk3/nbL4P9zl0OEV/47P0Cxn/kPzSHjdAClyDYnqj9jI6upeLsraZgIV9Ro3QSeqeIloeXb1zMasWpOw=="],
+    "@storybook/addon-styling-webpack": ["@storybook/addon-styling-webpack@1.0.1", "", { "dependencies": { "@storybook/node-logger": "^8.0.0-alpha.10" }, "peerDependencies": { "webpack": "^5.0.0" } }, "sha512-5n+SXPfMTc4m7sWaJWPWjoHYWc6/B111M2Ia55toQ3GV4ON4vVlTgH9FX+EgCkDticElj99HLTMDJkHRj2yvkg=="],
 
     "@storybook/blocks": ["@storybook/blocks@8.6.14", "", { "dependencies": { "@storybook/icons": "^1.2.12", "ts-dedent": "^2.0.0" }, "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "storybook": "^8.6.14" }, "optionalPeers": ["react", "react-dom"] }, "sha512-rBMHAfA39AGHgkrDze4RmsnQTMw1ND5fGWobr9pDcJdnDKWQWNRD7Nrlxj0gFlN3n4D9lEZhWGdFrCbku7FVAQ=="],
 
