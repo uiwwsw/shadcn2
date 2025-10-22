@@ -4,16 +4,130 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   NODE_VERSION: "20"
   BUN_VERSION: "1.1.30"
 
 jobs:
-  publish:
+  build:
+    name: Build package
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      publish: ${{ steps.version-check.outputs.publish || 'false' }}
+      package-version: ${{ steps.version-check.outputs.package_version || '' }}
+      tag: ${{ steps.version-check.outputs.tag || '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Determine publish eligibility
+        id: version-check
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          PACKAGE_VERSION=$(node -p "require('./package.json').version")
+          echo "::group::Release metadata"
+          echo "package.json version : ${PACKAGE_VERSION}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "triggered via workflow_dispatch"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "package_version=${PACKAGE_VERSION}" >> "$GITHUB_OUTPUT"
+            echo "tag=workflow-dispatch" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          RAW_REF="${GITHUB_REF#refs/tags/}"
+          echo "tag version          : ${RAW_REF}"
+          if [ "${RAW_REF}" = "${GITHUB_REF}" ]; then
+            echo "::notice::Ref ${GITHUB_REF} is not a tag; skipping publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "package_version=${PACKAGE_VERSION}" >> "$GITHUB_OUTPUT"
+            echo "tag=${RAW_REF}" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          NORMALIZED="${RAW_REF#v}"
+          NORMALIZED="${NORMALIZED#V}"
+          echo "normalized tag       : ${NORMALIZED}"
+          echo "tag=${RAW_REF}" >> "$GITHUB_OUTPUT"
+          echo "package_version=${PACKAGE_VERSION}" >> "$GITHUB_OUTPUT"
+          if [ "${PACKAGE_VERSION}" != "${NORMALIZED}" ]; then
+            echo "::warning::Tag does not match package.json version; skipping publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::endgroup::"
+            exit 0
+          fi
+
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+          echo "::endgroup::"
+
+      - name: Setup Bun
+        if: steps.version-check.outputs.publish == 'true'
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Cache dependencies
+        if: steps.version-check.outputs.publish == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/bun
+            node_modules
+          key: ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-${{ env.BUN_VERSION }}-
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        if: steps.version-check.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Build package
+        if: steps.version-check.outputs.publish == 'true'
+        run: bun run build
+
+      - name: Bundle CSS
+        if: steps.version-check.outputs.publish == 'true'
+        run: bun run bundle:css
+
+      - name: Smoke tests
+        if: steps.version-check.outputs.publish == 'true'
+        run: bun run smoke
+
+      - name: Upload dist artifact
+        if: steps.version-check.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  publish:
+    name: Publish to npm
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,56 +138,49 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: https://registry.npmjs.org/
 
-      - name: Determine publish eligibility
-        id: version-check
-        run: |
-          set -euo pipefail
-          PACKAGE_VERSION=$(node -p "require('./package.json').version")
-          RAW_REF="${GITHUB_REF#refs/tags/}"
-          NORMALIZED="${RAW_REF#v}"
-          NORMALIZED="${NORMALIZED#V}"
-          echo "package.json version : ${PACKAGE_VERSION}"
-          echo "tag version          : ${RAW_REF} (normalized: ${NORMALIZED})"
-          if [ "${PACKAGE_VERSION}" != "${NORMALIZED}" ]; then
-            echo "::notice:: Tag does not match package.json version; skipping publish."
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "publish=true" >> "$GITHUB_OUTPUT"
-
-      - name: Setup Bun
-        if: steps.version-check.outputs.publish == 'true'
-        uses: oven-sh/setup-bun@v1
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
         with:
-          bun-version: ${{ env.BUN_VERSION }}
-
-      - name: Install dependencies
-        if: steps.version-check.outputs.publish == 'true'
-        run: bun install --frozen-lockfile
+          name: dist
+          path: dist
 
       - name: Configure npm auth
-        if: steps.version-check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "NODE_AUTH_TOKEN is required to publish" >&2
+            echo "NPM_TOKEN secret is required to publish" >&2
             exit 1
           fi
-          REGISTRY=${NPM_REGISTRY_OVERRIDE:-$(node -p "require('./package.json').publishConfig.registry")}
-          if [ -z "${REGISTRY}" ]; then
-            REGISTRY="https://registry.npmjs.org/"
-          fi
-          echo "Using registry: ${REGISTRY}"
+          REGISTRY=${NPM_REGISTRY_OVERRIDE:-https://registry.npmjs.org/}
+          HOST=$(node -e "const url = new URL(process.argv[1]); console.log(url.host);" "${REGISTRY}")
+          echo "Using registry: ${REGISTRY} (host: ${HOST})"
           {
-            echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}";
+            echo "//${HOST}/:_authToken=${NODE_AUTH_TOKEN}";
             echo "registry=${REGISTRY}";
             echo "always-auth=true";
           } > "$HOME/.npmrc"
 
+      - name: Verify dist contents
+        run: |
+          set -euo pipefail
+          if [ ! -d dist ]; then
+            echo "dist directory is missing" >&2
+            exit 1
+          fi
+          echo "Dist contents:"
+          ls -R dist
+
+      - name: Show release metadata
+        run: |
+          echo "Publishing version: ${{ needs.build.outputs.package-version }}"
+          echo "Trigger tag       : ${{ needs.build.outputs.tag }}"
+
       - name: Publish package
-        if: steps.version-check.outputs.publish == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish
+          NPM_CONFIG_IGNORE_SCRIPTS: "true"
+        run: |
+          set -euo pipefail
+          npm publish --provenance
