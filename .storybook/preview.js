@@ -104,7 +104,7 @@ function rootOf(title) {
   globalTypes: {
     theme: {
       name: "Theme",
-      description: "shadcn2 global theme",
+      description: "@uiwwsw/shadcn2 global theme",
       defaultValue: "light",
       toolbar: {
         icon: "circlehollow",

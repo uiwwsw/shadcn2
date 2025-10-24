@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Toaster, toast } from "shadcn2";
-import "shadcn2/globals.css";
+import { Toaster, toast } from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 /**
  * Storybook용 Sonner(Toast) 데모.

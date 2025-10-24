@@ -7,8 +7,8 @@ import {
   Combobox,
   ComboboxMultipleProps,
   ComboboxSingleProps,
-} from "shadcn2";
-import "shadcn2/globals.css";
+} from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const DEFAULT_OPTIONS = [
   { label: "Apple", value: "a" },

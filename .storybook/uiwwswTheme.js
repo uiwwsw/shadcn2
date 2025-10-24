@@ -1,7 +1,7 @@
 import { create } from "@storybook/theming/create";
 
 const shared = {
-  brandTitle: "shadcn2 by uiwwsw",
+  brandTitle: "@uiwwsw/shadcn2 by uiwwsw",
   brandUrl: "https://uiwwsw.dev/shadcn2",
   brandTarget: "_self",
   fontBase: '"Inter", "Pretendard", system-ui, sans-serif',

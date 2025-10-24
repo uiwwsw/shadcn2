@@ -3,8 +3,8 @@
  */
 
 import type { Meta, StoryObj } from "@storybook/react";
-import { Spinner } from "shadcn2";
-import "shadcn2/globals.css";
+import { Spinner } from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const meta: Meta<typeof Spinner> = {
   title: "components/Spinner",

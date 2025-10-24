@@ -29,8 +29,8 @@ import thumbnail from "../../assets/thumbnail.png";
 
 ```tsx
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "shadcn2";
-import "shadcn2/globals.css";
+import { Button } from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const meta = {
   title: "components/Button",

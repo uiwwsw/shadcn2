@@ -11,8 +11,8 @@ import {
   DialogFooter,
   DialogClose,
   Button,
-} from "shadcn2";
-import "shadcn2/globals.css";
+} from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const meta = {
   title: "components/Dialog",

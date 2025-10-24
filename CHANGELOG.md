@@ -1,4 +1,4 @@
-# [📦 shadcn2](https://uiwwsw.dev/shadcn2-storybook) — Change Log
+# [📦 @uiwwsw/shadcn2](https://uiwwsw.dev/shadcn2-storybook) — Change Log
 
 모든 변경 사항은 이 문서에 기록됩니다.
 All notable changes to this project will be documented in this file.

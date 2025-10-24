@@ -8,9 +8,9 @@ import changelog from "../CHANGELOG.md?raw";
 
 > 패키지는 Tailwind CSS v4(CSS 전용)를 기준으로 작성되었습니다. v3에서 넘어오는 경우 아래 체크리스트를 참고하세요.
 
-1. **전역 CSS에서 `@import "shadcn2/globals.css";` 추가** – 기존 `@tailwind` 지시어 대신 CSS-only 구성을 활용합니다.
-2. **`tailwind.config`를 v4 형태로 단순화** – `defineConfig` 없이 JS/TS 객체를 내보내고, 필요 시 `shadcn2/tailwind.config`를 확장합니다.
-3. **`content` 배열을 최신 경로로 교체** – README의 Next.js/CRA/Vite 예시처럼 실제 UI 파일 경로와 `node_modules/shadcn2/dist`를 포함해야 합니다.
+1. **전역 CSS에서 `@import "@uiwwsw/shadcn2/globals.css";` 추가** – 기존 `@tailwind` 지시어 대신 CSS-only 구성을 활용합니다.
+2. **`tailwind.config`를 v4 형태로 단순화** – `defineConfig` 없이 JS/TS 객체를 내보내고, 필요 시 `@uiwwsw/shadcn2/tailwind.config`를 확장합니다.
+3. **`content` 배열을 최신 경로로 교체** – README의 Next.js/CRA/Vite 예시처럼 실제 UI 파일 경로와 `node_modules/@uiwwsw/shadcn2/dist`를 포함해야 합니다.
 4. **커스텀 토큰은 `src/styles/globals.css`에서 변경** – CSS 변수(`--primary`, `--radius` 등)를 수정하면 전역으로 반영됩니다. 다크 모드 토큰도 동일한 파일의 `.dark` 블록에서 관리합니다.
 5. **Storybook은 `tailwind.config.storybook.cjs`를 참고** – 패키지 내부 설정을 재사용하여 데모와 동일한 토큰/애니메이션을 유지합니다.
 

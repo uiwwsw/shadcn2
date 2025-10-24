@@ -1,7 +1,7 @@
 // stories/usePriorityState.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj, StoryContext } from "@storybook/react";
-import { usePriorityState } from "shadcn2";
+import { usePriorityState } from "@uiwwsw/shadcn2";
 
 type DemoProps = {
   value?: string;
