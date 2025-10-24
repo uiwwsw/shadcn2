@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 // 프로젝트 경로에 맞춰 수정하세요.
-import { useMediaQuery } from "shadcn2";
+import { useMediaQuery } from "@uiwwsw/shadcn2";
 
 /* ──────────────────────────────────────────────────────────────────────────
    공통 UI

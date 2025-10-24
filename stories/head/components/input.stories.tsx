@@ -7,8 +7,8 @@ import {
   INPUT_TYPES,
   INPUT_VARIANTS,
   type InputProps,
-} from "shadcn2";
-import "shadcn2/globals.css";
+} from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const meta: Meta<InputProps> = {
   title: "components/Input",

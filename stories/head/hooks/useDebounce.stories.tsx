@@ -2,7 +2,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 // ⬇️ 프로젝트 경로에 맞게 수정하세요
-import { useDebounce } from "shadcn2";
+import { useDebounce } from "@uiwwsw/shadcn2";
 
 type DemoProps = {
   wait: number;

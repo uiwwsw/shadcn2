@@ -8,7 +8,7 @@ import { within, userEvent } from "@storybook/testing-library";
 import { ko } from "date-fns/locale";
 
 // NOTE: adjust this import path to where your component lives.
-import { DatePicker } from "shadcn2";
+import { DatePicker } from "@uiwwsw/shadcn2";
 
 const meta = {
   title: "components/DatePicker",

@@ -1,8 +1,8 @@
 // stories/select.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Select, type SelectOption } from "shadcn2";
-import "shadcn2/globals.css";
+import { Select, type SelectOption } from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 /**
  * Select 컴포넌트의 다양한 사용 예시를 정리한 Storybook 파일입니다.

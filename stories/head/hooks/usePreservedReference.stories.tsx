@@ -1,7 +1,7 @@
 // stories/usePreservedReference.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { usePreservedReference } from "shadcn2";
+import { usePreservedReference } from "@uiwwsw/shadcn2";
 
 type Box = { a: number; b?: number };
 

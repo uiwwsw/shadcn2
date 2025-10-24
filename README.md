@@ -1,6 +1,6 @@
-# shadcn2
+# @uiwwsw/shadcn2
 
-**shadcn2**는 shadcn 컴포넌트 모음을 uiwwsw 감성으로 재정비한 UI 패키지입니다.
+**@uiwwsw/shadcn2**는 shadcn 컴포넌트 모음을 uiwwsw 감성으로 재정비한 UI 패키지입니다.
 스타일은 **Tailwind CSS v4 – CSS only** 방식으로 제공하며, 보다 세련된 다크/라이트 팔레트를 기본 제공합니다.
 
 ---
@@ -22,8 +22,8 @@ bun add react react-dom tailwindcss
 ## Install
 
 ```bash
-bun add shadcn2
-# 또는 npm install shadcn2
+bun add @uiwwsw/shadcn2
+# 또는 npm install @uiwwsw/shadcn2
 ```
 
 ---
@@ -33,49 +33,49 @@ bun add shadcn2
 전역에서 다음 한 줄만 import 합니다.
 
 ```ts
-import "shadcn2/globals.css";
+import "@uiwwsw/shadcn2/globals.css";
 ```
 
 ```css
 /* e.g. src/styles/globals.css */
-@import "shadcn2/globals.css";
+@import "@uiwwsw/shadcn2/globals.css";
 ```
 
 > 팀 스타일 토큰(색상, radius, spacing 등)은 이 CSS에서 일괄 제어됩니다.
 
 ### Tailwind content 경로 이해하기
 
-패키지에는 `tailwind.config.cjs`가 포함되어 있으며 기본 `content`는 `./components/**/*.{ts,tsx}`입니다. 이 값은 데모 컴포넌트가 위치한 예시 경로이며, **실제 프로젝트에서는 자신의 UI 파일 경로로 교체**해야 합니다. 아래 예시들처럼 프로젝트의 페이지/컴포넌트 경로와 함께 `node_modules/shadcn2` 경로를 추가하면 Tailwind가 유틸리티를 정확히 수집할 수 있습니다.
+패키지에는 `tailwind.config.cjs`가 포함되어 있으며 기본 `content`는 `./components/**/*.{ts,tsx}`입니다. 이 값은 데모 컴포넌트가 위치한 예시 경로이며, **실제 프로젝트에서는 자신의 UI 파일 경로로 교체**해야 합니다. 아래 예시들처럼 프로젝트의 페이지/컴포넌트 경로와 함께 `node_modules/@uiwwsw/shadcn2` 경로를 추가하면 Tailwind가 유틸리티를 정확히 수집할 수 있습니다.
 
 ### Next.js (App Router)
 
 ```ts
 // tailwind.config.ts
-import base from "shadcn2/tailwind.config";
+import base from "@uiwwsw/shadcn2/tailwind.config";
 
 export default {
   ...base,
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
-    "./node_modules/shadcn2/dist/**/*.{js,mjs}",
+    "./node_modules/@uiwwsw/shadcn2/dist/**/*.{js,mjs}",
   ],
 };
 ```
 
-Next.js 기본 경로(`app/`, `components/`)를 추가하고, 배포 시에도 패키지 스타일이 추출되도록 `node_modules/shadcn2`를 포함합니다.
+Next.js 기본 경로(`app/`, `components/`)를 추가하고, 배포 시에도 패키지 스타일이 추출되도록 `node_modules/@uiwwsw/shadcn2`를 포함합니다.
 
 ### Create React App
 
 ```js
 // tailwind.config.cjs
-const base = require("shadcn2/tailwind.config.cjs");
+const base = require("@uiwwsw/shadcn2/tailwind.config.cjs");
 
 module.exports = {
   ...base,
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
-    "./node_modules/shadcn2/dist/**/*.{js,mjs}",
+    "./node_modules/@uiwwsw/shadcn2/dist/**/*.{js,mjs}",
   ],
 };
 ```
@@ -86,7 +86,7 @@ CRA는 모든 화면이 `src/`에 존재하므로 해당 경로를 지정합니�
 
 ```ts
 // tailwind.config.ts
-import base from "shadcn2/tailwind.config";
+import base from "@uiwwsw/shadcn2/tailwind.config";
 import type { Config } from "tailwindcss";
 
 export default {
@@ -94,7 +94,7 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{ts,tsx}",
-    "./node_modules/shadcn2/dist/**/*.{js,mjs}",
+    "./node_modules/@uiwwsw/shadcn2/dist/**/*.{js,mjs}",
   ],
 } satisfies Config;
 ```
@@ -107,7 +107,7 @@ Vite는 `index.html`과 `src/` 아래 React 파일을 포함하는 것이 일반
 
 ```tsx
 // Page.tsx
-import { Button, HelloWorld } from "shadcn2";
+import { Button, HelloWorld } from "@uiwwsw/shadcn2";
 
 export default function Page() {
   return (
@@ -243,7 +243,7 @@ bun run vercel-build-storybook
 // Deprecated 예시 (개발 모드 경고)
 if (process.env.NODE_ENV !== "production") {
   console.warn(
-    "[shadcn2] <OldComponent> is deprecated and will be removed in v4 on 2025-05-01. Use <NewComponent> instead. See: https://…/migration"
+    "[@uiwwsw/shadcn2] <OldComponent> is deprecated and will be removed in v4 on 2025-05-01. Use <NewComponent> instead. See: https://…/migration"
   );
 }
 ```
@@ -256,7 +256,7 @@ Storybook, CHANGELOG, 마이그레이션 가이드는 템플릿을 사용하여 
 
 ### 스타일이 적용되지 않음
 
-- 전역 CSS에서 `@import "shadcn2/globals.css";` 가 포함되어 있는지 확인하세요.
+- 전역 CSS에서 `@import "@uiwwsw/shadcn2/globals.css";` 가 포함되어 있는지 확인하세요.
 - 프레임워크(Next.js 등)에서 **글로벌 CSS 임포트 순서**가 올바른지 확인하세요.
 
 ---

@@ -1,7 +1,7 @@
 // stories/select.stories.tsx
 import * as React from "react";
 import type { Meta, StoryObj, StoryContext } from "@storybook/react";
-import { useDefaultProp } from "shadcn2";
+import { useDefaultProp } from "@uiwwsw/shadcn2";
 /**
  * 왜 useDefaultProp 인가?
  *

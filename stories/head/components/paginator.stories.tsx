@@ -8,8 +8,8 @@
 import type { Meta, StoryObj, StoryContext } from "@storybook/react";
 import { userEvent, within } from "@storybook/testing-library";
 // 라이브러리 경로에 맞게 조정하세요
-import { Paginator, type PaginatorProps } from "shadcn2";
-import "shadcn2/globals.css";
+import { Paginator, type PaginatorProps } from "@uiwwsw/shadcn2";
+import "@uiwwsw/shadcn2/globals.css";
 
 const meta = {
   title: "components/Paginator",
