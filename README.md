@@ -8,7 +8,8 @@
 ## Requirements
 
 - **Local development:** `bun` ≥ 1.1.30
-- **Peer dependencies:** `react`, `react-dom`, `tailwindcss@^4`
+- **Peer dependencies:** `react`, `react-dom` (`^18.2.0 || ^19.0.0`)
+- **개발 스타일 도구:** Tailwind CSS 4 (`package.json`의 개발 의존성)
 
 ```bash
 bun add react react-dom tailwindcss
@@ -69,7 +70,7 @@ Next.js 기본 경로(`app/`, `components/`)를 추가하고, 배포 시에도 �
 
 ```js
 // tailwind.config.cjs
-const base = require("@uiwwsw/shadcn2/tailwind.config.cjs");
+const base = require("@uiwwsw/shadcn2/tailwind.config");
 
 module.exports = {
   ...base,
@@ -147,8 +148,7 @@ export default function Page() {
 
      ```bash
      bun pm version minor   # 또는 patch, major
-     git tag v0.2
-     git push origin v0.2
+     # 변경된 package.json의 version과 일치하는 vX.Y.Z 태그를 생성하고 push합니다.
      ```
 
    - 태그명은 `v*.*.*` 형태를 사용합니다. (예: `v0.2.3`, `v1.0.0` 등)
@@ -198,13 +198,14 @@ Vercel에서 Storybook을 정적 사이트로 배포할 때는 다음 환경 변
 - `NODE_ENV=production`: Vite 최적화 및 의존성 트리 쉐이킹을 강제합니다.
 - (선택) `STORYBOOK_DISABLE_TELEMETRY=1`: CI 빌드에서 Storybook 텔레메트리를 비활성화합니다.
 
-빌드 명령은 저장소에 정의된 `vercel-build-storybook` 스크립트를 사용합니다.
+현재 `package.json`에는 `vercel-build-storybook` 스크립트가 없습니다. 정의된 Storybook 빌드 스크립트를 사용합니다.
 
 ```bash
-bun run vercel-build-storybook
+bun run prebuild-storybook
+bun run build-storybook
 ```
 
-빌드 결과물은 `storybook-static/` 디렉터리에 생성되며, Vercel `vercel.json`에서 해당 디렉터리를 정적 자산으로 선언합니다. `vercel dev` 또는 Vercel Production Deploy에서 동일한 설정이 사용됩니다.
+빌드 결과물은 `storybook-static/` 디렉터리입니다. 현재 저장소 루트에는 `vercel.json`이 없으므로 Vercel 프로젝트의 빌드 명령과 출력 디렉터리를 별도로 확인하세요.
 
 ---
 
